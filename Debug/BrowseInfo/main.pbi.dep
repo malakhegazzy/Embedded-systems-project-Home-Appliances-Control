@@ -1,14 +1,2 @@
 D:\ASU\Senior\ ELCE\ electronics\Embedded\ Systems\project\Debug\BrowseInfo\main.pbi: \
-  D:\ASU\Senior\ ELCE\ electronics\Embedded\ Systems\project\main.c \
-  C:\Program\ Files\IAR\ Systems\Embedded\ Workbench\ 9.0\arm\inc\c\stdint.h \
-  C:\Program\ Files\IAR\ Systems\Embedded\ Workbench\ 9.0\arm\inc\c\ycheck.h \
-  C:\Program\ Files\IAR\ Systems\Embedded\ Workbench\ 9.0\arm\inc\c\yvals.h \
-  C:\Program\ Files\IAR\ Systems\Embedded\ Workbench\ 9.0\arm\inc\c\DLib_Defaults.h \
-  C:\Program\ Files\IAR\ Systems\Embedded\ Workbench\ 9.0\arm\inc\c\DLib_Config_Normal.h \
-  C:\Program\ Files\IAR\ Systems\Embedded\ Workbench\ 9.0\arm\inc\c\DLib_Product.h \
-  C:\Program\ Files\IAR\ Systems\Embedded\ Workbench\ 9.0\arm\inc\c\aarch32\intrinsics.h \
-  C:\Program\ Files\IAR\ Systems\Embedded\ Workbench\ 9.0\arm\inc\c\aarch32\iccarm_builtin.h \
-  C:\Program\ Files\IAR\ Systems\Embedded\ Workbench\ 9.0\arm\inc\c\aarch32\iar_intrinsics_common.h \
-  D:\ASU\Senior\ ELCE\ electronics\Embedded\ Systems\project/tm4c123gh6pm.h \
-  D:\ASU\Senior\ ELCE\ electronics\Embedded\ Systems\project/gpio.h \
-  D:\ASU\Senior\ ELCE\ electronics\Embedded\ Systems\project/systick.h
+  D:\ASU\Senior\ ELCE\ electronics\Embedded\ Systems\project\main.c

@@ -38,3 +38,13 @@
 17	132	8176566426721706	D:/ASU/Senior ELCE electronics/Embedded Systems/project/Debug/Obj/gpio.o	e2f8fb211e552fa1
 22	161	8176566427062035	D:/ASU/Senior ELCE electronics/Embedded Systems/project/Debug/Obj/main.o	d5261bad4e5564d8
 167	547	8176566430993498	D:/ASU/Senior ELCE electronics/Embedded Systems/project/Debug/Exe/project.out	4549ed1dad53ab8c
+2	241	8176574935265198	D:/ASU/Senior ELCE electronics/Embedded Systems/project/Debug/Obj/cstartup_M.o	2c7eb80ff9e0d8c8
+11	272	8176574935543391	D:/ASU/Senior ELCE electronics/Embedded Systems/project/Debug/Obj/systick.o	dffa2f90c3c197e8
+18	315	8176574936010567	D:/ASU/Senior ELCE electronics/Embedded Systems/project/Debug/Obj/gpio.o	e2f8fb211e552fa1
+24	352	8176574936366424	D:/ASU/Senior ELCE electronics/Embedded Systems/project/Debug/Obj/main.o	d5261bad4e5564d8
+358	400	8176574936920301	D:/ASU/Senior ELCE electronics/Embedded Systems/project/Debug/Exe/project.out	55ba51e09b4ee64a
+358	400	8176574936920301	D:/ASU/Senior ELCE electronics/Embedded Systems/project/Debug/List/project.map	55ba51e09b4ee64a
+702	1074	8184361665832805	D:/ASU/Senior ELCE electronics/Embedded Systems/project/Debug/Obj/adc.o	270aa2cbab2bd2ef
+685	1095	8184361665832805	D:/ASU/Senior ELCE electronics/Embedded Systems/project/Debug/Obj/gpio.o	e2f8fb211e552fa1
+1	90	8184361899440396	D:/ASU/Senior ELCE electronics/Embedded Systems/project/Debug/Obj/main.o	d5261bad4e5564d8
+94	424	8184361902763951	D:/ASU/Senior ELCE electronics/Embedded Systems/project/Debug/Exe/project.out	1ed5c91413847afe

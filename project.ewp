@@ -2086,6 +2086,12 @@
         </settings>
     </configuration>
     <file>
+        <name>$PROJ_DIR$\adc.c</name>
+    </file>
+    <file>
+        <name>$PROJ_DIR$\adc.h</name>
+    </file>
+    <file>
         <name>$PROJ_DIR$\cstartup_M.c</name>
     </file>
     <file>
@@ -2105,5 +2111,11 @@
     </file>
     <file>
         <name>$PROJ_DIR$\tm4c123gh6pm.h</name>
+    </file>
+    <file>
+        <name>$PROJ_DIR$\UART.c</name>
+    </file>
+    <file>
+        <name>$PROJ_DIR$\UART.h</name>
     </file>
 </project>

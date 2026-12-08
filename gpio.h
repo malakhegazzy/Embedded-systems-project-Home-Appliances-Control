@@ -5,11 +5,11 @@
 
 /* Set to 1 for active-LOW.
  * Set to 0 if your relay module turns ON when IN is driven HIGH. */
-#define RELAY_ACTIVE_LOW        1U
+#define RELAY_ACTIVE_LOW        0U
 
 /* Set to 1 for a Normally-Open (NO) switch
  * Set to 0 if using a Normally-Closed (NC) switch. */
-#define DOOR_CLOSED_WHEN_LOW    1U
+#define DOOR_CLOSED_WHEN_LOW    0U
 
 /* Pins GPIO Port A */
 #define LAMP_RELAY_PIN          (1U << 2)   /* PA2:0x04*/

@@ -95837,6 +95837,118 @@
     "scope": null
   },
   {
+    "ID": "c:@F@ADC0_Init_PE3",
+    "What": "Function",
+    "defdec": "Def",
+    "display": "void ADC0_Init_PE3(void)",
+    "location": {
+      "column": "6",
+      "line": "4",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\adc.c"
+    },
+    "name": "ADC0_Init_PE3",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@ADC0_ReadRaw_PE3",
+    "What": "Function",
+    "defdec": "Def",
+    "display": "uint32_t ADC0_ReadRaw_PE3(void)",
+    "location": {
+      "column": "10",
+      "line": "24",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\adc.c"
+    },
+    "name": "ADC0_ReadRaw_PE3",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:adc.c@644@F@ADC0_ReadRaw_PE3@result",
+    "What": "Variable",
+    "defdec": "Def",
+    "display": "result",
+    "location": {
+      "column": "14",
+      "line": "26",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\adc.c"
+    },
+    "name": "result",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@LM35_ReadTempTenthsC",
+    "What": "Function",
+    "defdec": "Def",
+    "display": "int32_t LM35_ReadTempTenthsC(void)",
+    "location": {
+      "column": "9",
+      "line": "34",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\adc.c"
+    },
+    "name": "LM35_ReadTempTenthsC",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:adc.c@877@F@LM35_ReadTempTenthsC@sum",
+    "What": "Variable",
+    "defdec": "Def",
+    "display": "sum",
+    "location": {
+      "column": "14",
+      "line": "36",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\adc.c"
+    },
+    "name": "sum",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:adc.c@900@F@LM35_ReadTempTenthsC@i",
+    "What": "Variable",
+    "defdec": "Def",
+    "display": "i",
+    "location": {
+      "column": "14",
+      "line": "37",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\adc.c"
+    },
+    "name": "i",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:adc.c@997@F@LM35_ReadTempTenthsC@avgAdc",
+    "What": "Variable",
+    "defdec": "Def",
+    "display": "avgAdc",
+    "location": {
+      "column": "14",
+      "line": "42",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\adc.c"
+    },
+    "name": "avgAdc",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@LM35_ReadTempC",
+    "What": "Function",
+    "defdec": "Def",
+    "display": "float LM35_ReadTempC(void)",
+    "location": {
+      "column": "7",
+      "line": "46",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\adc.c"
+    },
+    "name": "LM35_ReadTempC",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
     "ID": "c:DLib_Product.h@75@macro@_DLIB_PRODUCTS_H_",
     "What": "MacroDef",
     "defdec": "Def",
@@ -96243,592 +96355,72 @@
     "scope": null
   },
   {
-    "ID": "c:gpio.c@56@macro@PORTA_USED_PINS",
+    "ID": "c:adc.h@23@macro@ADC_H",
     "What": "MacroDef",
     "defdec": "Def",
-    "display": "PORTA_USED_PINS",
-    "location": {
-      "column": "9",
-      "line": "4",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
-    },
-    "name": "PORTA_USED_PINS",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:gpio.c@141@macro@PORTA_PCTL_CLEAR_MASK",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "PORTA_PCTL_CLEAR_MASK",
-    "location": {
-      "column": "9",
-      "line": "5",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
-    },
-    "name": "PORTA_PCTL_CLEAR_MASK",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:gpio.c@g_doorChangedFlag",
-    "What": "Variable",
-    "defdec": "Def",
-    "display": "g_doorChangedFlag",
-    "location": {
-      "column": "25",
-      "line": "7",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
-    },
-    "name": "g_doorChangedFlag",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_Init",
-    "What": "Function",
-    "defdec": "Def",
-    "display": "void GPIO_Init(void)",
-    "location": {
-      "column": "6",
-      "line": "9",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
-    },
-    "name": "GPIO_Init",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_SetLamp",
-    "What": "Function",
-    "defdec": "Def",
-    "display": "void GPIO_SetLamp(uint8_t)",
-    "location": {
-      "column": "6",
-      "line": "36",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
-    },
-    "name": "GPIO_SetLamp",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_GetLampState",
-    "What": "Function",
-    "defdec": "Def",
-    "display": "uint8_t GPIO_GetLampState(void)",
-    "location": {
-      "column": "9",
-      "line": "53",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
-    },
-    "name": "GPIO_GetLampState",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_SetPlug",
-    "What": "Function",
-    "defdec": "Def",
-    "display": "void GPIO_SetPlug(uint8_t)",
-    "location": {
-      "column": "6",
-      "line": "62",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
-    },
-    "name": "GPIO_SetPlug",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_GetPlugState",
-    "What": "Function",
-    "defdec": "Def",
-    "display": "uint8_t GPIO_GetPlugState(void)",
-    "location": {
-      "column": "9",
-      "line": "79",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
-    },
-    "name": "GPIO_GetPlugState",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_ReadDoor",
-    "What": "Function",
-    "defdec": "Def",
-    "display": "DoorState_t GPIO_ReadDoor(void)",
-    "location": {
-      "column": "13",
-      "line": "88",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
-    },
-    "name": "GPIO_ReadDoor",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:gpio.c@2642@F@GPIO_ReadDoor@pinHigh",
-    "What": "Variable",
-    "defdec": "Def",
-    "display": "pinHigh",
-    "location": {
-      "column": "13",
-      "line": "90",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
-    },
-    "name": "pinHigh",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_DoorInterruptInit",
-    "What": "Function",
-    "defdec": "Def",
-    "display": "void GPIO_DoorInterruptInit(void)",
-    "location": {
-      "column": "6",
-      "line": "99",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
-    },
-    "name": "GPIO_DoorInterruptInit",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_IsDoorChanged",
-    "What": "Function",
-    "defdec": "Def",
-    "display": "uint8_t GPIO_IsDoorChanged(void)",
-    "location": {
-      "column": "9",
-      "line": "119",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
-    },
-    "name": "GPIO_IsDoorChanged",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_ClearDoorChangedFlag",
-    "What": "Function",
-    "defdec": "Def",
-    "display": "void GPIO_ClearDoorChangedFlag(void)",
-    "location": {
-      "column": "6",
-      "line": "124",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
-    },
-    "name": "GPIO_ClearDoorChangedFlag",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIOA_Handler",
-    "What": "Function",
-    "defdec": "Def",
-    "display": "void GPIOA_Handler(void)",
-    "location": {
-      "column": "6",
-      "line": "132",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
-    },
-    "name": "GPIOA_Handler",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:gpio.h@24@macro@GPIO_H",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "GPIO_H",
+    "display": "ADC_H",
     "location": {
       "column": "9",
       "line": "2",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\adc.h"
     },
-    "name": "GPIO_H",
+    "name": "ADC_H",
     "origin": "user_include",
     "scope": null
   },
   {
-    "ID": "c:gpio.h@164@macro@RELAY_ACTIVE_LOW",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "RELAY_ACTIVE_LOW",
+    "ID": "c:@F@ADC0_Init_PE3",
+    "What": "Function",
+    "defdec": "Dec",
+    "display": "void ADC0_Init_PE3(void)",
+    "location": {
+      "column": "6",
+      "line": "6",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\adc.h"
+    },
+    "name": "ADC0_Init_PE3",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@ADC0_ReadRaw_PE3",
+    "What": "Function",
+    "defdec": "Dec",
+    "display": "uint32_t ADC0_ReadRaw_PE3(void)",
+    "location": {
+      "column": "10",
+      "line": "7",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\adc.h"
+    },
+    "name": "ADC0_ReadRaw_PE3",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@LM35_ReadTempTenthsC",
+    "What": "Function",
+    "defdec": "Dec",
+    "display": "int32_t LM35_ReadTempTenthsC(void)",
     "location": {
       "column": "9",
       "line": "8",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\adc.h"
     },
-    "name": "RELAY_ACTIVE_LOW",
+    "name": "LM35_ReadTempTenthsC",
     "origin": "user_include",
     "scope": null
   },
   {
-    "ID": "c:gpio.h@303@macro@DOOR_CLOSED_WHEN_LOW",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "DOOR_CLOSED_WHEN_LOW",
-    "location": {
-      "column": "9",
-      "line": "12",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-    },
-    "name": "DOOR_CLOSED_WHEN_LOW",
-    "origin": "user_include",
-    "scope": null
-  },
-  {
-    "ID": "c:gpio.h@365@macro@LAMP_RELAY_PIN",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "LAMP_RELAY_PIN",
-    "location": {
-      "column": "9",
-      "line": "15",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-    },
-    "name": "LAMP_RELAY_PIN",
-    "origin": "user_include",
-    "scope": null
-  },
-  {
-    "ID": "c:gpio.h@424@macro@PLUG_RELAY_PIN",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "PLUG_RELAY_PIN",
-    "location": {
-      "column": "9",
-      "line": "16",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-    },
-    "name": "PLUG_RELAY_PIN",
-    "origin": "user_include",
-    "scope": null
-  },
-  {
-    "ID": "c:gpio.h@483@macro@DOOR_SWITCH_PIN",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "DOOR_SWITCH_PIN",
-    "location": {
-      "column": "9",
-      "line": "17",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-    },
-    "name": "DOOR_SWITCH_PIN",
-    "origin": "user_include",
-    "scope": null
-  },
-  {
-    "ID": "c:@EA@DoorState_t",
-    "What": "Enum",
-    "defdec": "Def",
-    "display": "",
-    "fields": [
-      {
-        "ID": "c:@EA@DoorState_t@DOOR_CLOSED",
-        "What": "Enumerator",
-        "defdec": "Def",
-        "display": "DOOR_CLOSED",
-        "location": {
-          "column": "5",
-          "line": "21",
-          "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-        },
-        "name": "DOOR_CLOSED",
-        "origin": "user_include",
-        "scope": null
-      },
-      {
-        "ID": "c:@EA@DoorState_t@DOOR_OPEN",
-        "What": "Enumerator",
-        "defdec": "Def",
-        "display": "DOOR_OPEN",
-        "location": {
-          "column": "5",
-          "line": "22",
-          "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-        },
-        "name": "DOOR_OPEN",
-        "origin": "user_include",
-        "scope": null
-      }
-    ],
-    "location": {
-      "column": "9",
-      "line": "20",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-    },
-    "name": "",
-    "origin": "user_include",
-    "scope": null
-  },
-  {
-    "ID": "c:@T@DoorState_t",
-    "What": "Typedef",
-    "defdec": "Def",
-    "display": "enum DoorState_t",
-    "location": {
-      "column": "3",
-      "line": "23",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-    },
-    "name": "DoorState_t",
-    "origin": "user_include",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_Init",
+    "ID": "c:@F@LM35_ReadTempC",
     "What": "Function",
     "defdec": "Dec",
-    "display": "void GPIO_Init(void)",
+    "display": "float LM35_ReadTempC(void)",
     "location": {
-      "column": "6",
-      "line": "31",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+      "column": "7",
+      "line": "9",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\adc.h"
     },
-    "name": "GPIO_Init",
-    "origin": "user_include",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_Init",
-    "What": "Function",
-    "defdec": "Dec",
-    "display": "void GPIO_Init(void)",
-    "location": {
-      "column": "6",
-      "line": "31",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-    },
-    "name": "GPIO_Init",
-    "origin": "user_include",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_SetLamp",
-    "What": "Function",
-    "defdec": "Dec",
-    "display": "void GPIO_SetLamp(uint8_t)",
-    "location": {
-      "column": "6",
-      "line": "34",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-    },
-    "name": "GPIO_SetLamp",
-    "origin": "user_include",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_SetLamp",
-    "What": "Function",
-    "defdec": "Dec",
-    "display": "void GPIO_SetLamp(uint8_t)",
-    "location": {
-      "column": "6",
-      "line": "34",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-    },
-    "name": "GPIO_SetLamp",
-    "origin": "user_include",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_GetLampState",
-    "What": "Function",
-    "defdec": "Dec",
-    "display": "uint8_t GPIO_GetLampState(void)",
-    "location": {
-      "column": "9",
-      "line": "37",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-    },
-    "name": "GPIO_GetLampState",
-    "origin": "user_include",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_GetLampState",
-    "What": "Function",
-    "defdec": "Dec",
-    "display": "uint8_t GPIO_GetLampState(void)",
-    "location": {
-      "column": "9",
-      "line": "37",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-    },
-    "name": "GPIO_GetLampState",
-    "origin": "user_include",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_SetPlug",
-    "What": "Function",
-    "defdec": "Dec",
-    "display": "void GPIO_SetPlug(uint8_t)",
-    "location": {
-      "column": "6",
-      "line": "40",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-    },
-    "name": "GPIO_SetPlug",
-    "origin": "user_include",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_SetPlug",
-    "What": "Function",
-    "defdec": "Dec",
-    "display": "void GPIO_SetPlug(uint8_t)",
-    "location": {
-      "column": "6",
-      "line": "40",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-    },
-    "name": "GPIO_SetPlug",
-    "origin": "user_include",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_GetPlugState",
-    "What": "Function",
-    "defdec": "Dec",
-    "display": "uint8_t GPIO_GetPlugState(void)",
-    "location": {
-      "column": "9",
-      "line": "43",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-    },
-    "name": "GPIO_GetPlugState",
-    "origin": "user_include",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_GetPlugState",
-    "What": "Function",
-    "defdec": "Dec",
-    "display": "uint8_t GPIO_GetPlugState(void)",
-    "location": {
-      "column": "9",
-      "line": "43",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-    },
-    "name": "GPIO_GetPlugState",
-    "origin": "user_include",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_ReadDoor",
-    "What": "Function",
-    "defdec": "Dec",
-    "display": "DoorState_t GPIO_ReadDoor(void)",
-    "location": {
-      "column": "13",
-      "line": "46",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-    },
-    "name": "GPIO_ReadDoor",
-    "origin": "user_include",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_ReadDoor",
-    "What": "Function",
-    "defdec": "Dec",
-    "display": "DoorState_t GPIO_ReadDoor(void)",
-    "location": {
-      "column": "13",
-      "line": "46",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-    },
-    "name": "GPIO_ReadDoor",
-    "origin": "user_include",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_DoorInterruptInit",
-    "What": "Function",
-    "defdec": "Dec",
-    "display": "void GPIO_DoorInterruptInit(void)",
-    "location": {
-      "column": "6",
-      "line": "49",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-    },
-    "name": "GPIO_DoorInterruptInit",
-    "origin": "user_include",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_DoorInterruptInit",
-    "What": "Function",
-    "defdec": "Dec",
-    "display": "void GPIO_DoorInterruptInit(void)",
-    "location": {
-      "column": "6",
-      "line": "49",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-    },
-    "name": "GPIO_DoorInterruptInit",
-    "origin": "user_include",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_IsDoorChanged",
-    "What": "Function",
-    "defdec": "Dec",
-    "display": "uint8_t GPIO_IsDoorChanged(void)",
-    "location": {
-      "column": "9",
-      "line": "52",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-    },
-    "name": "GPIO_IsDoorChanged",
-    "origin": "user_include",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_IsDoorChanged",
-    "What": "Function",
-    "defdec": "Dec",
-    "display": "uint8_t GPIO_IsDoorChanged(void)",
-    "location": {
-      "column": "9",
-      "line": "52",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-    },
-    "name": "GPIO_IsDoorChanged",
-    "origin": "user_include",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_ClearDoorChangedFlag",
-    "What": "Function",
-    "defdec": "Dec",
-    "display": "void GPIO_ClearDoorChangedFlag(void)",
-    "location": {
-      "column": "6",
-      "line": "55",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-    },
-    "name": "GPIO_ClearDoorChangedFlag",
-    "origin": "user_include",
-    "scope": null
-  },
-  {
-    "ID": "c:@F@GPIO_ClearDoorChangedFlag",
-    "What": "Function",
-    "defdec": "Dec",
-    "display": "void GPIO_ClearDoorChangedFlag(void)",
-    "location": {
-      "column": "6",
-      "line": "55",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
-    },
-    "name": "GPIO_ClearDoorChangedFlag",
+    "name": "LM35_ReadTempC",
     "origin": "user_include",
     "scope": null
   },
@@ -100459,381 +100051,199 @@
     "scope": null
   },
   {
-    "ID": "c:iar_intrinsics_common.h@348@macro@_IAR_COMMON_ACLE_INTRINSICS_H",
+    "ID": "c:gpio.c@56@macro@PORTA_USED_PINS",
     "What": "MacroDef",
     "defdec": "Def",
-    "display": "_IAR_COMMON_ACLE_INTRINSICS_H",
+    "display": "PORTA_USED_PINS",
     "location": {
       "column": "9",
-      "line": "12",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+      "line": "4",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
     },
-    "name": "_IAR_COMMON_ACLE_INTRINSICS_H",
-    "origin": "system_include",
+    "name": "PORTA_USED_PINS",
+    "origin": "project_file",
     "scope": null
   },
   {
-    "ID": "c:iar_intrinsics_common.h@485@macro@__arm_rsr",
+    "ID": "c:gpio.c@141@macro@PORTA_PCTL_CLEAR_MASK",
     "What": "MacroDef",
     "defdec": "Def",
-    "display": "__arm_rsr",
+    "display": "PORTA_PCTL_CLEAR_MASK",
     "location": {
       "column": "9",
-      "line": "19",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+      "line": "5",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
     },
-    "name": "__arm_rsr",
-    "origin": "system_include",
+    "name": "PORTA_PCTL_CLEAR_MASK",
+    "origin": "project_file",
     "scope": null
   },
   {
-    "ID": "c:iar_intrinsics_common.h@522@macro@__arm_rsr64",
-    "What": "MacroDef",
+    "ID": "c:gpio.c@g_doorChangedFlag",
+    "What": "Variable",
     "defdec": "Def",
-    "display": "__arm_rsr64",
+    "display": "g_doorChangedFlag",
     "location": {
-      "column": "9",
-      "line": "20",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+      "column": "25",
+      "line": "7",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
     },
-    "name": "__arm_rsr64",
-    "origin": "system_include",
+    "name": "g_doorChangedFlag",
+    "origin": "project_file",
     "scope": null
   },
   {
-    "ID": "c:iar_intrinsics_common.h@563@macro@__arm_rsrp",
-    "What": "MacroDef",
+    "ID": "c:@F@GPIO_Init",
+    "What": "Function",
     "defdec": "Def",
-    "display": "__arm_rsrp",
+    "display": "void GPIO_Init(void)",
     "location": {
-      "column": "9",
-      "line": "21",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+      "column": "6",
+      "line": "9",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
     },
-    "name": "__arm_rsrp",
-    "origin": "system_include",
+    "name": "GPIO_Init",
+    "origin": "project_file",
     "scope": null
   },
   {
-    "ID": "c:iar_intrinsics_common.h@642@macro@__arm_wsr",
-    "What": "MacroDef",
+    "ID": "c:@F@GPIO_SetLamp",
+    "What": "Function",
     "defdec": "Def",
-    "display": "__arm_wsr",
+    "display": "void GPIO_SetLamp(uint8_t)",
     "location": {
-      "column": "9",
-      "line": "24",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
-    },
-    "name": "__arm_wsr",
-    "origin": "system_include",
-    "scope": null
-  },
-  {
-    "ID": "c:iar_intrinsics_common.h@679@macro@__arm_wsr64",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "__arm_wsr64",
-    "location": {
-      "column": "9",
-      "line": "25",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
-    },
-    "name": "__arm_wsr64",
-    "origin": "system_include",
-    "scope": null
-  },
-  {
-    "ID": "c:iar_intrinsics_common.h@720@macro@__arm_wsrp",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "__arm_wsrp",
-    "location": {
-      "column": "9",
-      "line": "26",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
-    },
-    "name": "__arm_wsrp",
-    "origin": "system_include",
-    "scope": null
-  },
-  {
-    "ID": "c:iar_intrinsics_common.h@865@macro@__arm_cdp",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "__arm_cdp",
-    "location": {
-      "column": "13",
-      "line": "31",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
-    },
-    "name": "__arm_cdp",
-    "origin": "system_include",
-    "scope": null
-  },
-  {
-    "ID": "c:iar_intrinsics_common.h@908@macro@__arm_ldc",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "__arm_ldc",
-    "location": {
-      "column": "13",
-      "line": "32",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
-    },
-    "name": "__arm_ldc",
-    "origin": "system_include",
-    "scope": null
-  },
-  {
-    "ID": "c:iar_intrinsics_common.h@951@macro@__arm_ldcl",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "__arm_ldcl",
-    "location": {
-      "column": "13",
-      "line": "33",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
-    },
-    "name": "__arm_ldcl",
-    "origin": "system_include",
-    "scope": null
-  },
-  {
-    "ID": "c:iar_intrinsics_common.h@995@macro@__arm_stc",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "__arm_stc",
-    "location": {
-      "column": "13",
-      "line": "34",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
-    },
-    "name": "__arm_stc",
-    "origin": "system_include",
-    "scope": null
-  },
-  {
-    "ID": "c:iar_intrinsics_common.h@1038@macro@__arm_stcl",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "__arm_stcl",
-    "location": {
-      "column": "13",
-      "line": "35",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
-    },
-    "name": "__arm_stcl",
-    "origin": "system_include",
-    "scope": null
-  },
-  {
-    "ID": "c:iar_intrinsics_common.h@1082@macro@__arm_mcr",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "__arm_mcr",
-    "location": {
-      "column": "13",
+      "column": "6",
       "line": "36",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
     },
-    "name": "__arm_mcr",
-    "origin": "system_include",
+    "name": "GPIO_SetLamp",
+    "origin": "project_file",
     "scope": null
   },
   {
-    "ID": "c:iar_intrinsics_common.h@1125@macro@__arm_mrc",
-    "What": "MacroDef",
+    "ID": "c:@F@GPIO_GetLampState",
+    "What": "Function",
     "defdec": "Def",
-    "display": "__arm_mrc",
+    "display": "uint8_t GPIO_GetLampState(void)",
     "location": {
-      "column": "13",
-      "line": "37",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
-    },
-    "name": "__arm_mrc",
-    "origin": "system_include",
-    "scope": null
-  },
-  {
-    "ID": "c:iar_intrinsics_common.h@1212@macro@__arm_cdp2",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "__arm_cdp2",
-    "location": {
-      "column": "13",
-      "line": "40",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
-    },
-    "name": "__arm_cdp2",
-    "origin": "system_include",
-    "scope": null
-  },
-  {
-    "ID": "c:iar_intrinsics_common.h@1256@macro@__arm_ldc2",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "__arm_ldc2",
-    "location": {
-      "column": "13",
-      "line": "41",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
-    },
-    "name": "__arm_ldc2",
-    "origin": "system_include",
-    "scope": null
-  },
-  {
-    "ID": "c:iar_intrinsics_common.h@1300@macro@__arm_ldc2l",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "__arm_ldc2l",
-    "location": {
-      "column": "13",
-      "line": "42",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
-    },
-    "name": "__arm_ldc2l",
-    "origin": "system_include",
-    "scope": null
-  },
-  {
-    "ID": "c:iar_intrinsics_common.h@1345@macro@__arm_stc2",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "__arm_stc2",
-    "location": {
-      "column": "13",
-      "line": "43",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
-    },
-    "name": "__arm_stc2",
-    "origin": "system_include",
-    "scope": null
-  },
-  {
-    "ID": "c:iar_intrinsics_common.h@1389@macro@__arm_stc2l",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "__arm_stc2l",
-    "location": {
-      "column": "13",
-      "line": "44",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
-    },
-    "name": "__arm_stc2l",
-    "origin": "system_include",
-    "scope": null
-  },
-  {
-    "ID": "c:iar_intrinsics_common.h@1434@macro@__arm_mcr2",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "__arm_mcr2",
-    "location": {
-      "column": "13",
-      "line": "45",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
-    },
-    "name": "__arm_mcr2",
-    "origin": "system_include",
-    "scope": null
-  },
-  {
-    "ID": "c:iar_intrinsics_common.h@1478@macro@__arm_mrc2",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "__arm_mrc2",
-    "location": {
-      "column": "13",
-      "line": "46",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
-    },
-    "name": "__arm_mrc2",
-    "origin": "system_include",
-    "scope": null
-  },
-  {
-    "ID": "c:iar_intrinsics_common.h@1566@macro@__arm_mcrr",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "__arm_mcrr",
-    "location": {
-      "column": "13",
-      "line": "49",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
-    },
-    "name": "__arm_mcrr",
-    "origin": "system_include",
-    "scope": null
-  },
-  {
-    "ID": "c:iar_intrinsics_common.h@1609@macro@__arm_mrrc",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "__arm_mrrc",
-    "location": {
-      "column": "13",
-      "line": "50",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
-    },
-    "name": "__arm_mrrc",
-    "origin": "system_include",
-    "scope": null
-  },
-  {
-    "ID": "c:iar_intrinsics_common.h@1696@macro@__arm_mcrr2",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "__arm_mcrr2",
-    "location": {
-      "column": "13",
+      "column": "9",
       "line": "53",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
     },
-    "name": "__arm_mcrr2",
-    "origin": "system_include",
+    "name": "GPIO_GetLampState",
+    "origin": "project_file",
     "scope": null
   },
   {
-    "ID": "c:iar_intrinsics_common.h@1741@macro@__arm_mrrc2",
-    "What": "MacroDef",
+    "ID": "c:@F@GPIO_SetPlug",
+    "What": "Function",
     "defdec": "Def",
-    "display": "__arm_mrrc2",
+    "display": "void GPIO_SetPlug(uint8_t)",
+    "location": {
+      "column": "6",
+      "line": "62",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
+    },
+    "name": "GPIO_SetPlug",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@GPIO_GetPlugState",
+    "What": "Function",
+    "defdec": "Def",
+    "display": "uint8_t GPIO_GetPlugState(void)",
+    "location": {
+      "column": "9",
+      "line": "79",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
+    },
+    "name": "GPIO_GetPlugState",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@GPIO_ReadDoor",
+    "What": "Function",
+    "defdec": "Def",
+    "display": "DoorState_t GPIO_ReadDoor(void)",
     "location": {
       "column": "13",
-      "line": "54",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+      "line": "88",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
     },
-    "name": "__arm_mrrc2",
-    "origin": "system_include",
+    "name": "GPIO_ReadDoor",
+    "origin": "project_file",
     "scope": null
   },
   {
-    "ID": "c:iar_intrinsics_common.h@2016@macro@__sqrtf",
-    "What": "MacroDef",
+    "ID": "c:gpio.c@2642@F@GPIO_ReadDoor@pinHigh",
+    "What": "Variable",
     "defdec": "Def",
-    "display": "__sqrtf",
+    "display": "pinHigh",
     "location": {
-      "column": "14",
-      "line": "66",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+      "column": "13",
+      "line": "90",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
     },
-    "name": "__sqrtf",
-    "origin": "system_include",
+    "name": "pinHigh",
+    "origin": "project_file",
     "scope": null
   },
   {
-    "ID": "c:iar_intrinsics_common.h@2241@macro@__fmaf",
-    "What": "MacroDef",
+    "ID": "c:@F@GPIO_DoorInterruptInit",
+    "What": "Function",
     "defdec": "Def",
-    "display": "__fmaf",
+    "display": "void GPIO_DoorInterruptInit(void)",
     "location": {
-      "column": "15",
-      "line": "75",
-      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+      "column": "6",
+      "line": "99",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
     },
-    "name": "__fmaf",
-    "origin": "system_include",
+    "name": "GPIO_DoorInterruptInit",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@GPIO_IsDoorChanged",
+    "What": "Function",
+    "defdec": "Def",
+    "display": "uint8_t GPIO_IsDoorChanged(void)",
+    "location": {
+      "column": "9",
+      "line": "119",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
+    },
+    "name": "GPIO_IsDoorChanged",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@GPIO_ClearDoorChangedFlag",
+    "What": "Function",
+    "defdec": "Def",
+    "display": "void GPIO_ClearDoorChangedFlag(void)",
+    "location": {
+      "column": "6",
+      "line": "124",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
+    },
+    "name": "GPIO_ClearDoorChangedFlag",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@GPIOA_Handler",
+    "What": "Function",
+    "defdec": "Def",
+    "display": "void GPIOA_Handler(void)",
+    "location": {
+      "column": "6",
+      "line": "132",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.c"
+    },
+    "name": "GPIOA_Handler",
+    "origin": "project_file",
     "scope": null
   },
   {
@@ -104071,55 +103481,785 @@
     "scope": null
   },
   {
-    "ID": "c:main.c@339@macro@SW2_PIN",
+    "ID": "c:iar_intrinsics_common.h@348@macro@_IAR_COMMON_ACLE_INTRINSICS_H",
     "What": "MacroDef",
     "defdec": "Def",
-    "display": "SW2_PIN",
-    "location": {
-      "column": "9",
-      "line": "10",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-    },
-    "name": "SW2_PIN",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:main.c@422@macro@LED_RED_PIN",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "LED_RED_PIN",
-    "location": {
-      "column": "9",
-      "line": "11",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-    },
-    "name": "LED_RED_PIN",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:main.c@505@macro@LED_BLUE_PIN",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "LED_BLUE_PIN",
+    "display": "_IAR_COMMON_ACLE_INTRINSICS_H",
     "location": {
       "column": "9",
       "line": "12",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
     },
-    "name": "LED_BLUE_PIN",
-    "origin": "project_file",
+    "name": "_IAR_COMMON_ACLE_INTRINSICS_H",
+    "origin": "system_include",
     "scope": null
   },
   {
-    "ID": "c:main.c@588@macro@LED_GREEN_PIN",
+    "ID": "c:iar_intrinsics_common.h@485@macro@__arm_rsr",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__arm_rsr",
+    "location": {
+      "column": "9",
+      "line": "19",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__arm_rsr",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@522@macro@__arm_rsr64",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__arm_rsr64",
+    "location": {
+      "column": "9",
+      "line": "20",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__arm_rsr64",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@563@macro@__arm_rsrp",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__arm_rsrp",
+    "location": {
+      "column": "9",
+      "line": "21",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__arm_rsrp",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@642@macro@__arm_wsr",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__arm_wsr",
+    "location": {
+      "column": "9",
+      "line": "24",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__arm_wsr",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@679@macro@__arm_wsr64",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__arm_wsr64",
+    "location": {
+      "column": "9",
+      "line": "25",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__arm_wsr64",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@720@macro@__arm_wsrp",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__arm_wsrp",
+    "location": {
+      "column": "9",
+      "line": "26",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__arm_wsrp",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@865@macro@__arm_cdp",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__arm_cdp",
+    "location": {
+      "column": "13",
+      "line": "31",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__arm_cdp",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@908@macro@__arm_ldc",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__arm_ldc",
+    "location": {
+      "column": "13",
+      "line": "32",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__arm_ldc",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@951@macro@__arm_ldcl",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__arm_ldcl",
+    "location": {
+      "column": "13",
+      "line": "33",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__arm_ldcl",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@995@macro@__arm_stc",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__arm_stc",
+    "location": {
+      "column": "13",
+      "line": "34",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__arm_stc",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@1038@macro@__arm_stcl",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__arm_stcl",
+    "location": {
+      "column": "13",
+      "line": "35",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__arm_stcl",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@1082@macro@__arm_mcr",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__arm_mcr",
+    "location": {
+      "column": "13",
+      "line": "36",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__arm_mcr",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@1125@macro@__arm_mrc",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__arm_mrc",
+    "location": {
+      "column": "13",
+      "line": "37",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__arm_mrc",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@1212@macro@__arm_cdp2",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__arm_cdp2",
+    "location": {
+      "column": "13",
+      "line": "40",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__arm_cdp2",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@1256@macro@__arm_ldc2",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__arm_ldc2",
+    "location": {
+      "column": "13",
+      "line": "41",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__arm_ldc2",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@1300@macro@__arm_ldc2l",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__arm_ldc2l",
+    "location": {
+      "column": "13",
+      "line": "42",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__arm_ldc2l",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@1345@macro@__arm_stc2",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__arm_stc2",
+    "location": {
+      "column": "13",
+      "line": "43",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__arm_stc2",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@1389@macro@__arm_stc2l",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__arm_stc2l",
+    "location": {
+      "column": "13",
+      "line": "44",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__arm_stc2l",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@1434@macro@__arm_mcr2",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__arm_mcr2",
+    "location": {
+      "column": "13",
+      "line": "45",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__arm_mcr2",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@1478@macro@__arm_mrc2",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__arm_mrc2",
+    "location": {
+      "column": "13",
+      "line": "46",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__arm_mrc2",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@1566@macro@__arm_mcrr",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__arm_mcrr",
+    "location": {
+      "column": "13",
+      "line": "49",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__arm_mcrr",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@1609@macro@__arm_mrrc",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__arm_mrrc",
+    "location": {
+      "column": "13",
+      "line": "50",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__arm_mrrc",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@1696@macro@__arm_mcrr2",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__arm_mcrr2",
+    "location": {
+      "column": "13",
+      "line": "53",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__arm_mcrr2",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@1741@macro@__arm_mrrc2",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__arm_mrrc2",
+    "location": {
+      "column": "13",
+      "line": "54",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__arm_mrrc2",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@2016@macro@__sqrtf",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__sqrtf",
+    "location": {
+      "column": "14",
+      "line": "66",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__sqrtf",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:iar_intrinsics_common.h@2241@macro@__fmaf",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__fmaf",
+    "location": {
+      "column": "15",
+      "line": "75",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\aarch32\\iar_intrinsics_common.h"
+    },
+    "name": "__fmaf",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:gpio.h@24@macro@GPIO_H",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "GPIO_H",
+    "location": {
+      "column": "9",
+      "line": "2",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "GPIO_H",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:gpio.h@164@macro@RELAY_ACTIVE_LOW",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "RELAY_ACTIVE_LOW",
+    "location": {
+      "column": "9",
+      "line": "8",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "RELAY_ACTIVE_LOW",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:gpio.h@303@macro@DOOR_CLOSED_WHEN_LOW",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "DOOR_CLOSED_WHEN_LOW",
+    "location": {
+      "column": "9",
+      "line": "12",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "DOOR_CLOSED_WHEN_LOW",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:gpio.h@365@macro@LAMP_RELAY_PIN",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "LAMP_RELAY_PIN",
+    "location": {
+      "column": "9",
+      "line": "15",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "LAMP_RELAY_PIN",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:gpio.h@424@macro@PLUG_RELAY_PIN",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "PLUG_RELAY_PIN",
+    "location": {
+      "column": "9",
+      "line": "16",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "PLUG_RELAY_PIN",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:gpio.h@483@macro@DOOR_SWITCH_PIN",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "DOOR_SWITCH_PIN",
+    "location": {
+      "column": "9",
+      "line": "17",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "DOOR_SWITCH_PIN",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:@EA@DoorState_t",
+    "What": "Enum",
+    "defdec": "Def",
+    "display": "",
+    "fields": [
+      {
+        "ID": "c:@EA@DoorState_t@DOOR_CLOSED",
+        "What": "Enumerator",
+        "defdec": "Def",
+        "display": "DOOR_CLOSED",
+        "location": {
+          "column": "5",
+          "line": "21",
+          "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+        },
+        "name": "DOOR_CLOSED",
+        "origin": "user_include",
+        "scope": null
+      },
+      {
+        "ID": "c:@EA@DoorState_t@DOOR_OPEN",
+        "What": "Enumerator",
+        "defdec": "Def",
+        "display": "DOOR_OPEN",
+        "location": {
+          "column": "5",
+          "line": "22",
+          "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+        },
+        "name": "DOOR_OPEN",
+        "origin": "user_include",
+        "scope": null
+      }
+    ],
+    "location": {
+      "column": "9",
+      "line": "20",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:@T@DoorState_t",
+    "What": "Typedef",
+    "defdec": "Def",
+    "display": "enum DoorState_t",
+    "location": {
+      "column": "3",
+      "line": "23",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "DoorState_t",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@GPIO_Init",
+    "What": "Function",
+    "defdec": "Dec",
+    "display": "void GPIO_Init(void)",
+    "location": {
+      "column": "6",
+      "line": "31",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "GPIO_Init",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@GPIO_Init",
+    "What": "Function",
+    "defdec": "Dec",
+    "display": "void GPIO_Init(void)",
+    "location": {
+      "column": "6",
+      "line": "31",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "GPIO_Init",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@GPIO_SetLamp",
+    "What": "Function",
+    "defdec": "Dec",
+    "display": "void GPIO_SetLamp(uint8_t)",
+    "location": {
+      "column": "6",
+      "line": "34",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "GPIO_SetLamp",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@GPIO_SetLamp",
+    "What": "Function",
+    "defdec": "Dec",
+    "display": "void GPIO_SetLamp(uint8_t)",
+    "location": {
+      "column": "6",
+      "line": "34",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "GPIO_SetLamp",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@GPIO_GetLampState",
+    "What": "Function",
+    "defdec": "Dec",
+    "display": "uint8_t GPIO_GetLampState(void)",
+    "location": {
+      "column": "9",
+      "line": "37",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "GPIO_GetLampState",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@GPIO_GetLampState",
+    "What": "Function",
+    "defdec": "Dec",
+    "display": "uint8_t GPIO_GetLampState(void)",
+    "location": {
+      "column": "9",
+      "line": "37",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "GPIO_GetLampState",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@GPIO_SetPlug",
+    "What": "Function",
+    "defdec": "Dec",
+    "display": "void GPIO_SetPlug(uint8_t)",
+    "location": {
+      "column": "6",
+      "line": "40",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "GPIO_SetPlug",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@GPIO_SetPlug",
+    "What": "Function",
+    "defdec": "Dec",
+    "display": "void GPIO_SetPlug(uint8_t)",
+    "location": {
+      "column": "6",
+      "line": "40",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "GPIO_SetPlug",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@GPIO_GetPlugState",
+    "What": "Function",
+    "defdec": "Dec",
+    "display": "uint8_t GPIO_GetPlugState(void)",
+    "location": {
+      "column": "9",
+      "line": "43",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "GPIO_GetPlugState",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@GPIO_GetPlugState",
+    "What": "Function",
+    "defdec": "Dec",
+    "display": "uint8_t GPIO_GetPlugState(void)",
+    "location": {
+      "column": "9",
+      "line": "43",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "GPIO_GetPlugState",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@GPIO_ReadDoor",
+    "What": "Function",
+    "defdec": "Dec",
+    "display": "DoorState_t GPIO_ReadDoor(void)",
+    "location": {
+      "column": "13",
+      "line": "46",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "GPIO_ReadDoor",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@GPIO_ReadDoor",
+    "What": "Function",
+    "defdec": "Dec",
+    "display": "DoorState_t GPIO_ReadDoor(void)",
+    "location": {
+      "column": "13",
+      "line": "46",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "GPIO_ReadDoor",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@GPIO_DoorInterruptInit",
+    "What": "Function",
+    "defdec": "Dec",
+    "display": "void GPIO_DoorInterruptInit(void)",
+    "location": {
+      "column": "6",
+      "line": "49",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "GPIO_DoorInterruptInit",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@GPIO_DoorInterruptInit",
+    "What": "Function",
+    "defdec": "Dec",
+    "display": "void GPIO_DoorInterruptInit(void)",
+    "location": {
+      "column": "6",
+      "line": "49",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "GPIO_DoorInterruptInit",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@GPIO_IsDoorChanged",
+    "What": "Function",
+    "defdec": "Dec",
+    "display": "uint8_t GPIO_IsDoorChanged(void)",
+    "location": {
+      "column": "9",
+      "line": "52",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "GPIO_IsDoorChanged",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@GPIO_IsDoorChanged",
+    "What": "Function",
+    "defdec": "Dec",
+    "display": "uint8_t GPIO_IsDoorChanged(void)",
+    "location": {
+      "column": "9",
+      "line": "52",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "GPIO_IsDoorChanged",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@GPIO_ClearDoorChangedFlag",
+    "What": "Function",
+    "defdec": "Dec",
+    "display": "void GPIO_ClearDoorChangedFlag(void)",
+    "location": {
+      "column": "6",
+      "line": "55",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "GPIO_ClearDoorChangedFlag",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@GPIO_ClearDoorChangedFlag",
+    "What": "Function",
+    "defdec": "Dec",
+    "display": "void GPIO_ClearDoorChangedFlag(void)",
+    "location": {
+      "column": "6",
+      "line": "55",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\gpio.h"
+    },
+    "name": "GPIO_ClearDoorChangedFlag",
+    "origin": "user_include",
+    "scope": null
+  },
+  {
+    "ID": "c:main.c@336@macro@LED_GREEN_PIN",
     "What": "MacroDef",
     "defdec": "Def",
     "display": "LED_GREEN_PIN",
     "location": {
       "column": "9",
-      "line": "13",
+      "line": "10",
       "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
     },
     "name": "LED_GREEN_PIN",
@@ -104127,13 +104267,13 @@
     "scope": null
   },
   {
-    "ID": "c:main.c@671@macro@SW1_PIN",
+    "ID": "c:main.c@420@macro@SW1_PIN",
     "What": "MacroDef",
     "defdec": "Def",
     "display": "SW1_PIN",
     "location": {
       "column": "9",
-      "line": "14",
+      "line": "11",
       "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
     },
     "name": "SW1_PIN",
@@ -104141,256 +104281,44 @@
     "scope": null
   },
   {
-    "ID": "c:main.c@756@macro@PORTF_ALL_PINS",
+    "ID": "c:main.c@506@macro@PORTF_USED_PINS",
     "What": "MacroDef",
     "defdec": "Def",
-    "display": "PORTF_ALL_PINS",
+    "display": "PORTF_USED_PINS",
     "location": {
       "column": "9",
-      "line": "16",
+      "line": "13",
       "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
     },
-    "name": "PORTF_ALL_PINS",
+    "name": "PORTF_USED_PINS",
     "origin": "project_file",
     "scope": null
   },
   {
-    "ID": "c:main.c@854@macro@PORTF_LED_PINS",
+    "ID": "c:main.c@561@macro@CYCLE_INTERVAL_MS",
     "What": "MacroDef",
     "defdec": "Def",
-    "display": "PORTF_LED_PINS",
+    "display": "CYCLE_INTERVAL_MS",
     "location": {
       "column": "9",
-      "line": "17",
+      "line": "14",
       "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
     },
-    "name": "PORTF_LED_PINS",
+    "name": "CYCLE_INTERVAL_MS",
     "origin": "project_file",
     "scope": null
   },
   {
-    "ID": "c:main.c@932@macro@PORTF_SW_PINS",
+    "ID": "c:main.c@645@macro@DEBOUNCE_MS",
     "What": "MacroDef",
     "defdec": "Def",
-    "display": "PORTF_SW_PINS",
+    "display": "DEBOUNCE_MS",
     "location": {
       "column": "9",
-      "line": "18",
+      "line": "15",
       "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
     },
-    "name": "PORTF_SW_PINS",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:main.c@985@macro@PORTF_UNLOCK_KEY",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "PORTF_UNLOCK_KEY",
-    "location": {
-      "column": "9",
-      "line": "19",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-    },
-    "name": "PORTF_UNLOCK_KEY",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:main.c@1221@macro@BTN_DEBOUNCE_MS",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "BTN_DEBOUNCE_MS",
-    "location": {
-      "column": "9",
-      "line": "24",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-    },
-    "name": "BTN_DEBOUNCE_MS",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:main.c@1258@macro@DOOR_DEBOUNCE_MS",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "DOOR_DEBOUNCE_MS",
-    "location": {
-      "column": "9",
-      "line": "25",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-    },
-    "name": "DOOR_DEBOUNCE_MS",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:main.c@1295@macro@ONE_SECOND_MS",
-    "What": "MacroDef",
-    "defdec": "Def",
-    "display": "ONE_SECOND_MS",
-    "location": {
-      "column": "9",
-      "line": "26",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-    },
-    "name": "ONE_SECOND_MS",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:@SA@ButtonDebounce_t",
-    "What": "Struct",
-    "defdec": "Def",
-    "display": "",
-    "location": {
-      "column": "9",
-      "line": "31",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-    },
-    "members": [
-      {
-        "ID": "c:@SA@ButtonDebounce_t@FI@stableState",
-        "What": "FieldDecl",
-        "defdec": "Def",
-        "display": "stableState",
-        "location": {
-          "column": "14",
-          "line": "32",
-          "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-        },
-        "name": "stableState",
-        "origin": "project_file",
-        "scope": "_anonymous_main_c_31_9"
-      },
-      {
-        "ID": "c:@SA@ButtonDebounce_t@FI@lastRawState",
-        "What": "FieldDecl",
-        "defdec": "Def",
-        "display": "lastRawState",
-        "location": {
-          "column": "14",
-          "line": "33",
-          "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-        },
-        "name": "lastRawState",
-        "origin": "project_file",
-        "scope": "_anonymous_main_c_31_9"
-      },
-      {
-        "ID": "c:@SA@ButtonDebounce_t@FI@lastChangeMs",
-        "What": "FieldDecl",
-        "defdec": "Def",
-        "display": "lastChangeMs",
-        "location": {
-          "column": "14",
-          "line": "34",
-          "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-        },
-        "name": "lastChangeMs",
-        "origin": "project_file",
-        "scope": "_anonymous_main_c_31_9"
-      }
-    ],
-    "name": "",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:@T@ButtonDebounce_t",
-    "What": "Typedef",
-    "defdec": "Def",
-    "display": "struct ButtonDebounce_t",
-    "location": {
-      "column": "3",
-      "line": "35",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-    },
-    "name": "ButtonDebounce_t",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:@g_testLampState",
-    "What": "Variable",
-    "defdec": "Def",
-    "display": "g_testLampState",
-    "location": {
-      "column": "22",
-      "line": "40",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-    },
-    "name": "g_testLampState",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:@g_testPlugState",
-    "What": "Variable",
-    "defdec": "Def",
-    "display": "g_testPlugState",
-    "location": {
-      "column": "22",
-      "line": "41",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-    },
-    "name": "g_testPlugState",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:@g_testDoorState",
-    "What": "Variable",
-    "defdec": "Def",
-    "display": "g_testDoorState",
-    "location": {
-      "column": "22",
-      "line": "42",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-    },
-    "name": "g_testDoorState",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:@g_testDoorEdgeCount",
-    "What": "Variable",
-    "defdec": "Def",
-    "display": "g_testDoorEdgeCount",
-    "location": {
-      "column": "22",
-      "line": "43",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-    },
-    "name": "g_testDoorEdgeCount",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:@g_testSecondsCount",
-    "What": "Variable",
-    "defdec": "Def",
-    "display": "g_testSecondsCount",
-    "location": {
-      "column": "22",
-      "line": "44",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-    },
-    "name": "g_testSecondsCount",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:@g_testUptimeMs",
-    "What": "Variable",
-    "defdec": "Def",
-    "display": "g_testUptimeMs",
-    "location": {
-      "column": "22",
-      "line": "45",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-    },
-    "name": "g_testUptimeMs",
+    "name": "DEBOUNCE_MS",
     "origin": "project_file",
     "scope": null
   },
@@ -104401,7 +104329,7 @@
     "display": "void PortF_TestInit(void)",
     "location": {
       "column": "13",
-      "line": "50",
+      "line": "20",
       "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
     },
     "name": "PortF_TestInit",
@@ -104409,44 +104337,16 @@
     "scope": null
   },
   {
-    "ID": "c:main.c@F@SysTick_StartupBlinkTest",
+    "ID": "c:main.c@F@SetPlugAndLed",
     "What": "Function",
     "defdec": "Dec",
-    "display": "void SysTick_StartupBlinkTest(void)",
+    "display": "void SetPlugAndLed(uint8_t)",
     "location": {
       "column": "13",
-      "line": "51",
+      "line": "21",
       "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
     },
-    "name": "SysTick_StartupBlinkTest",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:main.c@F@UpdateTestLEDs",
-    "What": "Function",
-    "defdec": "Dec",
-    "display": "void UpdateTestLEDs(void)",
-    "location": {
-      "column": "13",
-      "line": "52",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-    },
-    "name": "UpdateTestLEDs",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:main.c@F@Button_PressedEvent",
-    "What": "Function",
-    "defdec": "Dec",
-    "display": "uint8_t Button_PressedEvent(ButtonDebounce_t *, uint8_t, uint32_t)",
-    "location": {
-      "column": "16",
-      "line": "53",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-    },
-    "name": "Button_PressedEvent",
+    "name": "SetPlugAndLed",
     "origin": "project_file",
     "scope": null
   },
@@ -104457,7 +104357,7 @@
     "display": "int main(void)",
     "location": {
       "column": "5",
-      "line": "58",
+      "line": "26",
       "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
     },
     "name": "main",
@@ -104465,83 +104365,83 @@
     "scope": null
   },
   {
-    "ID": "c:main.c@2790@F@main@sw1",
+    "ID": "c:main.c@1139@F@main@lastCycleMs",
     "What": "Variable",
     "defdec": "Def",
-    "display": "sw1",
-    "location": {
-      "column": "22",
-      "line": "60",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-    },
-    "name": "sw1",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:main.c@2834@F@main@sw2",
-    "What": "Variable",
-    "defdec": "Def",
-    "display": "sw2",
-    "location": {
-      "column": "22",
-      "line": "61",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-    },
-    "name": "sw2",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:main.c@2880@F@main@lastSecondMs",
-    "What": "Variable",
-    "defdec": "Def",
-    "display": "lastSecondMs",
+    "display": "lastCycleMs",
     "location": {
       "column": "14",
-      "line": "63",
+      "line": "28",
       "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
     },
-    "name": "lastSecondMs",
+    "name": "lastCycleMs",
     "origin": "project_file",
     "scope": null
   },
   {
-    "ID": "c:main.c@2918@F@main@doorDebounceStart",
+    "ID": "c:main.c@1173@F@main@lastBtnMs",
     "What": "Variable",
     "defdec": "Def",
-    "display": "doorDebounceStart",
+    "display": "lastBtnMs",
     "location": {
       "column": "14",
-      "line": "64",
+      "line": "29",
       "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
     },
-    "name": "doorDebounceStart",
+    "name": "lastBtnMs",
     "origin": "project_file",
     "scope": null
   },
   {
-    "ID": "c:main.c@2956@F@main@doorDebounceBusy",
+    "ID": "c:main.c@1207@F@main@sw1Prev",
     "What": "Variable",
     "defdec": "Def",
-    "display": "doorDebounceBusy",
+    "display": "sw1Prev",
     "location": {
       "column": "14",
-      "line": "65",
+      "line": "30",
       "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
     },
-    "name": "doorDebounceBusy",
+    "name": "sw1Prev",
     "origin": "project_file",
     "scope": null
   },
   {
-    "ID": "c:main.c@3637@F@main@now",
+    "ID": "c:main.c@1241@F@main@autoCycle",
+    "What": "Variable",
+    "defdec": "Def",
+    "display": "autoCycle",
+    "location": {
+      "column": "14",
+      "line": "31",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
+    },
+    "name": "autoCycle",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:main.c@1325@F@main@currentRelay",
+    "What": "Variable",
+    "defdec": "Def",
+    "display": "currentRelay",
+    "location": {
+      "column": "14",
+      "line": "32",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
+    },
+    "name": "currentRelay",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:main.c@1751@F@main@now",
     "What": "Variable",
     "defdec": "Def",
     "display": "now",
     "location": {
       "column": "18",
-      "line": "86",
+      "line": "47",
       "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
     },
     "name": "now",
@@ -104549,44 +104449,16 @@
     "scope": null
   },
   {
-    "ID": "c:main.c@3797@F@main@sw1Raw",
+    "ID": "c:main.c@2186@F@main@sw1Now",
     "What": "Variable",
     "defdec": "Def",
-    "display": "sw1Raw",
+    "display": "sw1Now",
     "location": {
       "column": "17",
-      "line": "90",
+      "line": "57",
       "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
     },
-    "name": "sw1Raw",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:main.c@4131@F@main@sw2Raw",
-    "What": "Variable",
-    "defdec": "Def",
-    "display": "sw2Raw",
-    "location": {
-      "column": "17",
-      "line": "97",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-    },
-    "name": "sw2Raw",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:main.c@4734@F@main@settledDoor",
-    "What": "Variable",
-    "defdec": "Def",
-    "display": "settledDoor",
-    "location": {
-      "column": "25",
-      "line": "111",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-    },
-    "name": "settledDoor",
+    "name": "sw1Now",
     "origin": "project_file",
     "scope": null
   },
@@ -104597,7 +104469,7 @@
     "display": "void PortF_TestInit(void)",
     "location": {
       "column": "13",
-      "line": "131",
+      "line": "74",
       "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
     },
     "name": "PortF_TestInit",
@@ -104605,72 +104477,16 @@
     "scope": null
   },
   {
-    "ID": "c:main.c@F@SysTick_StartupBlinkTest",
+    "ID": "c:main.c@F@SetPlugAndLed",
     "What": "Function",
     "defdec": "Def",
-    "display": "void SysTick_StartupBlinkTest(void)",
+    "display": "void SetPlugAndLed(uint8_t)",
     "location": {
       "column": "13",
-      "line": "153",
+      "line": "93",
       "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
     },
-    "name": "SysTick_StartupBlinkTest",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:main.c@6160@F@SysTick_StartupBlinkTest@i",
-    "What": "Variable",
-    "defdec": "Def",
-    "display": "i",
-    "location": {
-      "column": "13",
-      "line": "155",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-    },
-    "name": "i",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:main.c@F@UpdateTestLEDs",
-    "What": "Function",
-    "defdec": "Def",
-    "display": "void UpdateTestLEDs(void)",
-    "location": {
-      "column": "13",
-      "line": "164",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-    },
-    "name": "UpdateTestLEDs",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:main.c@6409@F@UpdateTestLEDs@ledMask",
-    "What": "Variable",
-    "defdec": "Def",
-    "display": "ledMask",
-    "location": {
-      "column": "14",
-      "line": "166",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-    },
-    "name": "ledMask",
-    "origin": "project_file",
-    "scope": null
-  },
-  {
-    "ID": "c:main.c@F@Button_PressedEvent",
-    "What": "Function",
-    "defdec": "Def",
-    "display": "uint8_t Button_PressedEvent(ButtonDebounce_t *, uint8_t, uint32_t)",
-    "location": {
-      "column": "16",
-      "line": "185",
-      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\main.c"
-    },
-    "name": "Button_PressedEvent",
+    "name": "SetPlugAndLed",
     "origin": "project_file",
     "scope": null
   },
@@ -104924,6 +104740,792 @@
     },
     "name": "SysTick_Handler",
     "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@464@macro@U1_FR_TXFF",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "U1_FR_TXFF",
+    "location": {
+      "column": "9",
+      "line": "13",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "U1_FR_TXFF",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@544@macro@U1_FR_RXFE",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "U1_FR_RXFE",
+    "location": {
+      "column": "9",
+      "line": "14",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "U1_FR_RXFE",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@624@macro@U1_LCRH_8N1_FEN",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "U1_LCRH_8N1_FEN",
+    "location": {
+      "column": "9",
+      "line": "15",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "U1_LCRH_8N1_FEN",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@704@macro@U1_CTL_ENABLE",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "U1_CTL_ENABLE",
+    "location": {
+      "column": "9",
+      "line": "16",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "U1_CTL_ENABLE",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@784@macro@U1_INT_RX",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "U1_INT_RX",
+    "location": {
+      "column": "9",
+      "line": "17",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "U1_INT_RX",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@864@macro@U1_INT_TX",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "U1_INT_TX",
+    "location": {
+      "column": "9",
+      "line": "18",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "U1_INT_TX",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@944@macro@U1_INT_RT",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "U1_INT_RT",
+    "location": {
+      "column": "9",
+      "line": "19",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "U1_INT_RT",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@1024@macro@U1_DR_ERRORS",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "U1_DR_ERRORS",
+    "location": {
+      "column": "9",
+      "line": "20",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "U1_DR_ERRORS",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@1104@macro@U1_IRQ_BIT",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "U1_IRQ_BIT",
+    "location": {
+      "column": "9",
+      "line": "21",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "U1_IRQ_BIT",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@1451@macro@BRD64",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "BRD64",
+    "location": {
+      "column": "9",
+      "line": "27",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "BRD64",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@rxBuf",
+    "What": "Variable",
+    "defdec": "Dec",
+    "display": "rxBuf",
+    "location": {
+      "column": "26",
+      "line": "34",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "rxBuf",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@rxHead",
+    "What": "Variable",
+    "defdec": "Dec",
+    "display": "rxHead",
+    "location": {
+      "column": "26",
+      "line": "35",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "rxHead",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@rxTail",
+    "What": "Variable",
+    "defdec": "Dec",
+    "display": "rxTail",
+    "location": {
+      "column": "26",
+      "line": "36",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "rxTail",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@rxOverflow",
+    "What": "Variable",
+    "defdec": "Dec",
+    "display": "rxOverflow",
+    "location": {
+      "column": "26",
+      "line": "37",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "rxOverflow",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@txBuf",
+    "What": "Variable",
+    "defdec": "Dec",
+    "display": "txBuf",
+    "location": {
+      "column": "26",
+      "line": "39",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "txBuf",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@txHead",
+    "What": "Variable",
+    "defdec": "Dec",
+    "display": "txHead",
+    "location": {
+      "column": "26",
+      "line": "40",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "txHead",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@txTail",
+    "What": "Variable",
+    "defdec": "Dec",
+    "display": "txTail",
+    "location": {
+      "column": "26",
+      "line": "41",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "txTail",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@txOverflow",
+    "What": "Variable",
+    "defdec": "Dec",
+    "display": "txOverflow",
+    "location": {
+      "column": "26",
+      "line": "42",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "txOverflow",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@UART1_Init",
+    "What": "Function",
+    "defdec": "Def",
+    "display": "void UART1_Init(void)",
+    "location": {
+      "column": "6",
+      "line": "44",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "UART1_Init",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@F@TxFill",
+    "What": "Function",
+    "defdec": "Def",
+    "display": "void TxFill(void)",
+    "location": {
+      "column": "13",
+      "line": "86",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "TxFill",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@F@TxKick",
+    "What": "Function",
+    "defdec": "Def",
+    "display": "void TxKick(void)",
+    "location": {
+      "column": "13",
+      "line": "101",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "TxKick",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@F@TxPut",
+    "What": "Function",
+    "defdec": "Def",
+    "display": "void TxPut(const char *, int)",
+    "location": {
+      "column": "13",
+      "line": "109",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "TxPut",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@UART1_OutChar",
+    "What": "Function",
+    "defdec": "Def",
+    "display": "void UART1_OutChar(char)",
+    "location": {
+      "column": "6",
+      "line": "125",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "UART1_OutChar",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@UART1_OutString",
+    "What": "Function",
+    "defdec": "Def",
+    "display": "void UART1_OutString(const char *)",
+    "location": {
+      "column": "6",
+      "line": "130",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "UART1_OutString",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@UART1_OutDec",
+    "What": "Function",
+    "defdec": "Def",
+    "display": "void UART1_OutDec(int)",
+    "location": {
+      "column": "6",
+      "line": "137",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "UART1_OutDec",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@5211@F@UART1_OutDec@tmp",
+    "What": "Variable",
+    "defdec": "Def",
+    "display": "tmp",
+    "location": {
+      "column": "14",
+      "line": "139",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "tmp",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@UART1_TxOverflows",
+    "What": "Function",
+    "defdec": "Def",
+    "display": "int UART1_TxOverflows(void)",
+    "location": {
+      "column": "10",
+      "line": "152",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "UART1_TxOverflows",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@UART1_Handler",
+    "What": "Function",
+    "defdec": "Def",
+    "display": "void UART1_Handler(void)",
+    "location": {
+      "column": "6",
+      "line": "158",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "UART1_Handler",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@UART1_GetChar",
+    "What": "Function",
+    "defdec": "Def",
+    "display": "int UART1_GetChar(int *)",
+    "location": {
+      "column": "6",
+      "line": "192",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "UART1_GetChar",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@UART1_PollLine",
+    "What": "Function",
+    "defdec": "Def",
+    "display": "const char * UART1_PollLine(void)",
+    "location": {
+      "column": "13",
+      "line": "204",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "UART1_PollLine",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@7207@F@UART1_PollLine@line",
+    "What": "Variable",
+    "defdec": "Def",
+    "display": "line",
+    "location": {
+      "column": "21",
+      "line": "206",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "line",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@7250@F@UART1_PollLine@len",
+    "What": "Variable",
+    "defdec": "Def",
+    "display": "len",
+    "location": {
+      "column": "21",
+      "line": "207",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "len",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:UART.c@7281@F@UART1_PollLine@tooLong",
+    "What": "Variable",
+    "defdec": "Def",
+    "display": "tooLong",
+    "location": {
+      "column": "21",
+      "line": "208",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "tooLong",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@UART1_FlushRx",
+    "What": "Function",
+    "defdec": "Def",
+    "display": "void UART1_FlushRx(void)",
+    "location": {
+      "column": "6",
+      "line": "231",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "UART1_FlushRx",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:@F@UART1_RxOverflows",
+    "What": "Function",
+    "defdec": "Def",
+    "display": "int UART1_RxOverflows(void)",
+    "location": {
+      "column": "10",
+      "line": "236",
+      "path": "D:\\ASU\\Senior ELCE electronics\\Embedded Systems\\project\\UART.c"
+    },
+    "name": "UART1_RxOverflows",
+    "origin": "project_file",
+    "scope": null
+  },
+  {
+    "ID": "c:stddef.h@100@macro@_STDDEF",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "_STDDEF",
+    "location": {
+      "column": "9",
+      "line": "4",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\stddef.h"
+    },
+    "name": "_STDDEF",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:stddef.h@272@macro@NULL",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "NULL",
+    "location": {
+      "column": "11",
+      "line": "16",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\stddef.h"
+    },
+    "name": "NULL",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:stddef.h@324@macro@offsetof",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "offsetof",
+    "location": {
+      "column": "11",
+      "line": "20",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\stddef.h"
+    },
+    "name": "offsetof",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:stddef.h@450@macro@_PTRDIFF_T",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "_PTRDIFF_T",
+    "location": {
+      "column": "13",
+      "line": "25",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\stddef.h"
+    },
+    "name": "_PTRDIFF_T",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:stddef.h@474@macro@_STD_USING_PTRDIFF_T",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "_STD_USING_PTRDIFF_T",
+    "location": {
+      "column": "13",
+      "line": "26",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\stddef.h"
+    },
+    "name": "_STD_USING_PTRDIFF_T",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:stddef.h@T@ptrdiff_t",
+    "What": "Typedef",
+    "defdec": "Def",
+    "display": "int",
+    "location": {
+      "column": "32",
+      "line": "27",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\stddef.h"
+    },
+    "name": "ptrdiff_t",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:stddef.h@578@macro@_WCHART",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "_WCHART",
+    "location": {
+      "column": "13",
+      "line": "31",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\stddef.h"
+    },
+    "name": "_WCHART",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:stddef.h@T@wchar_t",
+    "What": "Typedef",
+    "defdec": "Def",
+    "display": "_Wchart",
+    "location": {
+      "column": "21",
+      "line": "32",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\stddef.h"
+    },
+    "name": "wchar_t",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:stddef.h@813@macro@_MAX_ALIGN_T",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "_MAX_ALIGN_T",
+    "location": {
+      "column": "13",
+      "line": "41",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\stddef.h"
+    },
+    "name": "_MAX_ALIGN_T",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:@UA@_Max_align_t",
+    "What": "Union",
+    "defdec": "Def",
+    "display": "",
+    "location": {
+      "column": "13",
+      "line": "42",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\stddef.h"
+    },
+    "members": [
+      {
+        "ID": "c:@UA@_Max_align_t@FI@_ll",
+        "What": "FieldDecl",
+        "defdec": "Def",
+        "display": "_ll",
+        "location": {
+          "column": "17",
+          "line": "44",
+          "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\stddef.h"
+        },
+        "name": "_ll",
+        "origin": "system_include",
+        "scope": "_anonymous_stddef_h_42_13"
+      },
+      {
+        "ID": "c:@UA@_Max_align_t@FI@_ld",
+        "What": "FieldDecl",
+        "defdec": "Def",
+        "display": "_ld",
+        "location": {
+          "column": "19",
+          "line": "45",
+          "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\stddef.h"
+        },
+        "name": "_ld",
+        "origin": "system_include",
+        "scope": "_anonymous_stddef_h_42_13"
+      },
+      {
+        "ID": "c:@UA@_Max_align_t@FI@_vp",
+        "What": "FieldDecl",
+        "defdec": "Def",
+        "display": "_vp",
+        "location": {
+          "column": "13",
+          "line": "46",
+          "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\stddef.h"
+        },
+        "name": "_vp",
+        "origin": "system_include",
+        "scope": "_anonymous_stddef_h_42_13"
+      }
+    ],
+    "name": "",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:@T@_Max_align_t",
+    "What": "Typedef",
+    "defdec": "Def",
+    "display": "union _Max_align_t",
+    "location": {
+      "column": "7",
+      "line": "47",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\stddef.h"
+    },
+    "name": "_Max_align_t",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:stddef.h@T@max_align_t",
+    "What": "Typedef",
+    "defdec": "Def",
+    "display": "_Max_align_t",
+    "location": {
+      "column": "26",
+      "line": "48",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\stddef.h"
+    },
+    "name": "max_align_t",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:ysizet.h@111@macro@_YSIZET_H",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "_YSIZET_H",
+    "location": {
+      "column": "9",
+      "line": "5",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\ysizet.h"
+    },
+    "name": "_YSIZET_H",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:ysizet.h@277@macro@_SIZE_T",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "_SIZE_T",
+    "location": {
+      "column": "11",
+      "line": "16",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\ysizet.h"
+    },
+    "name": "_SIZE_T",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:ysizet.h@296@macro@_STD_USING_SIZE_T",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "_STD_USING_SIZE_T",
+    "location": {
+      "column": "11",
+      "line": "17",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\ysizet.h"
+    },
+    "name": "_STD_USING_SIZE_T",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:ysizet.h@T@size_t",
+    "What": "Typedef",
+    "defdec": "Def",
+    "display": "_Sizet",
+    "location": {
+      "column": "18",
+      "line": "18",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\ysizet.h"
+    },
+    "name": "size_t",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:ysizet.h@359@macro@__DATA_PTR_MEM_HELPER1__",
+    "What": "MacroDef",
+    "defdec": "Def",
+    "display": "__DATA_PTR_MEM_HELPER1__",
+    "location": {
+      "column": "9",
+      "line": "21",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\ysizet.h"
+    },
+    "name": "__DATA_PTR_MEM_HELPER1__",
+    "origin": "system_include",
+    "scope": null
+  },
+  {
+    "ID": "c:ysizet.h@T@__data_size_t",
+    "What": "Typedef",
+    "defdec": "Def",
+    "display": "unsigned int",
+    "location": {
+      "column": "1",
+      "line": "23",
+      "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c\\ysizet.h"
+    },
+    "name": "__data_size_t",
+    "origin": "system_include",
     "scope": null
   }
 ]

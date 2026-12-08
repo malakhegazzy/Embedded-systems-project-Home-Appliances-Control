@@ -1,6 +1,6 @@
 ###############################################################################
 #
-# IAR ELF Linker V9.10.1.308/W64 for ARM                  29/Nov/2026  13:57:23
+# IAR ELF Linker V9.10.1.308/W64 for ARM                  08/Dec/2026  14:29:50
 # Copyright 2007-2021 IAR Systems AB.
 #
 #    Output file  =
@@ -12,7 +12,8 @@
 #    Command line =
 #        -f "D:\ASU\Senior ELCE electronics\Embedded
 #        Systems\project\Debug\Exe\project.out.rsp" ("D:\ASU\Senior ELCE
-#        electronics\Embedded Systems\project\Debug\Obj\cstartup_M.o"
+#        electronics\Embedded Systems\project\Debug\Obj\adc.o" "D:\ASU\Senior
+#        ELCE electronics\Embedded Systems\project\Debug\Obj\cstartup_M.o"
 #        "D:\ASU\Senior ELCE electronics\Embedded
 #        Systems\project\Debug\Obj\gpio.o" "D:\ASU\Senior ELCE
 #        electronics\Embedded Systems\project\Debug\Obj\main.o" "D:\ASU\Senior
@@ -65,47 +66,39 @@ do not initialize { rw section .noinit };
   .intvec          const            0x0  0x26c  cstartup_M.o [1]
                                 - 0x26c  0x26c
 
-"P1":                                    0x634
-  .text            ro code        0x26c  0x28c  main.o [1]
-  .text            ro code        0x4f8   0x14  memset.o [4]
-  .text            ro code        0x50c  0x1b8  gpio.o [1]
-  .text            ro code        0x6c4   0x5c  systick.o [1]
-  .text            ro code        0x720   0x66  ABImemset.o [4]
-  .text            ro code        0x786   0x38  zero_init3.o [4]
-  .text            ro code        0x7c0   0x28  data_init.o [4]
-  .text            ro code        0x7e8   0x22  fpinit_M.o [3]
-  .iar.init_table  const          0x80c   0x10  - Linker created -
-  .text            ro code        0x81c   0x1e  cstartup_M.o [1]
-  .text            ro code        0x83c   0x1c  cstartup_M.o [4]
-  .text            ro code        0x858   0x1e  cmain.o [4]
-  .text            ro code        0x876    0x4  low_level_init.o [2]
-  .text            ro code        0x87a    0x4  exit.o [2]
-  .text            ro code        0x880    0xa  cexit.o [4]
-  .text            ro code        0x88c   0x14  exit.o [5]
-  .rodata          const          0x8a0    0x0  zero_init3.o [4]
-                                - 0x8a0  0x634
+"P1":                                    0x3e8
+  .text            ro code        0x26c  0x184  main.o [1]
+  .text            ro code        0x3f0  0x104  gpio.o [1]
+  .text            ro code        0x4f4   0x48  systick.o [1]
+  .text            ro code        0x53c   0x38  zero_init3.o [4]
+  .text            ro code        0x574   0x28  data_init.o [4]
+  .text            ro code        0x59c   0x22  fpinit_M.o [3]
+  .iar.init_table  const          0x5c0   0x10  - Linker created -
+  .text            ro code        0x5d0   0x1e  cstartup_M.o [1]
+  .text            ro code        0x5f0   0x1c  cstartup_M.o [4]
+  .text            ro code        0x60c   0x1e  cmain.o [4]
+  .text            ro code        0x62a    0x4  low_level_init.o [2]
+  .text            ro code        0x62e    0x4  exit.o [2]
+  .text            ro code        0x634    0xa  cexit.o [4]
+  .text            ro code        0x640   0x14  exit.o [5]
+  .rodata          const          0x654    0x0  zero_init3.o [4]
+                                - 0x654  0x3e8
 
-"P2", part 1 of 2:                        0x14
-  .bss             zero     0x2000'0000    0x4  main.o [1]
-  .bss             zero     0x2000'0004    0x4  main.o [1]
-  .bss             zero     0x2000'0008    0x4  main.o [1]
-  .bss             zero     0x2000'000c    0x4  systick.o [1]
-  .bss             zero     0x2000'0010    0x1  gpio.o [1]
-  .bss             zero     0x2000'0011    0x1  main.o [1]
-  .bss             zero     0x2000'0012    0x1  main.o [1]
-  .bss             zero     0x2000'0013    0x1  main.o [1]
-                          - 0x2000'0014   0x14
+"P2", part 1 of 2:                         0x8
+  .bss             zero     0x2000'0000    0x4  systick.o [1]
+  .bss             zero     0x2000'0004    0x1  gpio.o [1]
+                          - 0x2000'0005    0x5
 
 "P2", part 2 of 2:                       0x800
-  .noinit          uninit   0x2000'0014  0x800  cstartup_M.o [1]
-                          - 0x2000'0814  0x800
+  .noinit          uninit   0x2000'0008  0x800  cstartup_M.o [1]
+                          - 0x2000'0808  0x800
 
 Unused ranges:
 
          From           To      Size
          ----           --      ----
-        0x8a0     0x3'ffff  0x3'f760
-  0x2000'0814  0x2000'7fff    0x77ec
+        0x654     0x3'ffff  0x3'f9ac
+  0x2000'0808  0x2000'7fff    0x77f8
 
 
 *******************************************************************************
@@ -115,8 +108,8 @@ Unused ranges:
           Address      Size
           -------      ----
 Zero (__iar_zero_init3)
-    1 destination range, total size 0x14:
-          0x2000'0000  0x14
+    1 destination range, total size 0x5:
+          0x2000'0000   0x5
 
 
 
@@ -132,11 +125,11 @@ command line/config:
 
 D:\ASU\Senior ELCE electronics\Embedded Systems\project\Debug\Obj: [1]
     cstartup_M.o           30      620    2'048
-    gpio.o                440                 1
-    main.o                652                15
-    systick.o              92                 4
+    gpio.o                260                 1
+    main.o                388
+    systick.o              72                 4
     -------------------------------------------
-    Total:              1'214      620    2'068
+    Total:                750      620    2'053
 
 dl7M_tln.a: [2]
     exit.o                  4
@@ -150,25 +143,23 @@ m7M_tls.a: [3]
     Total:                 34
 
 rt7M_tl.a: [4]
-    ABImemset.o           102
     cexit.o                10
     cmain.o                30
     cstartup_M.o           28
     data_init.o            40
-    memset.o               20
     zero_init3.o           56
     -------------------------------------------
-    Total:                286
+    Total:                164
 
 shb_l.a: [5]
     exit.o                 20
     -------------------------------------------
     Total:                 20
 
-    Gaps                    8        2
+    Gaps                    6        2
     Linker created                  16
 -----------------------------------------------
-    Grand Total:        1'570      638    2'068
+    Grand Total:          982      638    2'053
 
 
 *******************************************************************************
@@ -177,59 +168,38 @@ shb_l.a: [5]
 
 Entry                       Address   Size  Type      Object
 -----                       -------   ----  ----      ------
-.iar.init_table$$Base         0x80c          --   Gb  - Linker created -
-.iar.init_table$$Limit        0x81c          --   Gb  - Linker created -
-?main                         0x859         Code  Gb  cmain.o [4]
-Button_PressedEvent           0x4c5   0x34  Code  Lc  main.o [1]
-FaultISR                      0x837    0x2  Code  Lc  cstartup_M.o [1]
-GPIOA_Handler                 0x669   0x16  Code  Gb  gpio.o [1]
-GPIO_ClearDoorChangedFlag
-                              0x661    0x8  Code  Gb  gpio.o [1]
-GPIO_DoorInterruptInit        0x607   0x54  Code  Gb  gpio.o [1]
-GPIO_GetLampState             0x5a7   0x12  Code  Gb  gpio.o [1]
-GPIO_GetPlugState             0x5db   0x12  Code  Gb  gpio.o [1]
-GPIO_Init                     0x50d   0x78  Code  Gb  gpio.o [1]
-GPIO_IsDoorChanged            0x65b    0x6  Code  Gb  gpio.o [1]
-GPIO_ReadDoor                 0x5ed   0x1a  Code  Gb  gpio.o [1]
-GPIO_SetLamp                  0x585   0x22  Code  Gb  gpio.o [1]
-GPIO_SetPlug                  0x5b9   0x22  Code  Gb  gpio.o [1]
-IntDefaultHandler             0x839    0x2  Code  Lc  cstartup_M.o [1]
-NmiSR                         0x835    0x2  Code  Lc  cstartup_M.o [1]
-PortF_TestInit                0x36f   0x88  Code  Lc  main.o [1]
-Region$$Table$$Base           0x80c          --   Gb  - Linker created -
-Region$$Table$$Limit          0x81c          --   Gb  - Linker created -
-ResetISR                      0x81d   0x14  Code  Gb  cstartup_M.o [1]
-SysTick_StartupBlinkTest
-                              0x3f7   0x36  Code  Lc  main.o [1]
-Timer_DelayMs                 0x6f7   0x16  Code  Gb  systick.o [1]
-Timer_GetMs                   0x6f1    0x6  Code  Gb  systick.o [1]
-Timer_Init                    0x6c5   0x2c  Code  Gb  systick.o [1]
-UpdateTestLEDs                0x42d   0x50  Code  Lc  main.o [1]
-__aeabi_memset                0x721         Code  Gb  ABImemset.o [4]
-__cmain                       0x859         Code  Gb  cmain.o [4]
-__exit                        0x88d   0x14  Code  Gb  exit.o [5]
-__iar_Memset                  0x721         Code  Gb  ABImemset.o [4]
-__iar_Memset_word             0x729         Code  Gb  ABImemset.o [4]
-__iar_data_init3              0x7c1   0x28  Code  Gb  data_init.o [4]
-__iar_init_vfp                0x7e9         Code  Gb  fpinit_M.o [3]
-__iar_program_start           0x83d         Code  Gb  cstartup_M.o [4]
-__iar_zero_init3              0x787   0x38  Code  Gb  zero_init3.o [4]
-__low_level_init              0x877    0x4  Code  Gb  low_level_init.o [2]
+.iar.init_table$$Base         0x5c0          --   Gb  - Linker created -
+.iar.init_table$$Limit        0x5d0          --   Gb  - Linker created -
+?main                         0x60d         Code  Gb  cmain.o [4]
+FaultISR                      0x5eb    0x2  Code  Lc  cstartup_M.o [1]
+GPIOA_Handler                 0x4ad   0x16  Code  Gb  gpio.o [1]
+GPIO_Init                     0x3f1   0x78  Code  Gb  gpio.o [1]
+GPIO_SetLamp                  0x469   0x22  Code  Gb  gpio.o [1]
+GPIO_SetPlug                  0x48b   0x22  Code  Gb  gpio.o [1]
+IntDefaultHandler             0x5ed    0x2  Code  Lc  cstartup_M.o [1]
+NmiSR                         0x5e9    0x2  Code  Lc  cstartup_M.o [1]
+PortF_TestInit                0x329   0x76  Code  Lc  main.o [1]
+Region$$Table$$Base           0x5c0          --   Gb  - Linker created -
+Region$$Table$$Limit          0x5d0          --   Gb  - Linker created -
+ResetISR                      0x5d1   0x14  Code  Gb  cstartup_M.o [1]
+SetPlugAndLed                 0x39f   0x2e  Code  Lc  main.o [1]
+Timer_GetMs                   0x521    0x6  Code  Gb  systick.o [1]
+Timer_Init                    0x4f5   0x2c  Code  Gb  systick.o [1]
+__cmain                       0x60d         Code  Gb  cmain.o [4]
+__exit                        0x641   0x14  Code  Gb  exit.o [5]
+__iar_data_init3              0x575   0x28  Code  Gb  data_init.o [4]
+__iar_init_vfp                0x59d         Code  Gb  fpinit_M.o [3]
+__iar_program_start           0x5f1         Code  Gb  cstartup_M.o [4]
+__iar_zero_init3              0x53d   0x38  Code  Gb  zero_init3.o [4]
+__low_level_init              0x62b    0x4  Code  Gb  low_level_init.o [2]
 __vector_table                  0x0  0x26c  Data  Gb  cstartup_M.o [1]
-_call_main                    0x865         Code  Gb  cmain.o [4]
-_exit                         0x881         Code  Gb  cexit.o [4]
-exit                          0x87b    0x4  Code  Gb  exit.o [2]
-g_doorChangedFlag       0x2000'0010    0x1  Data  Lc  gpio.o [1]
-g_msTicks               0x2000'000c    0x4  Data  Lc  systick.o [1]
-g_testDoorEdgeCount     0x2000'0000    0x4  Data  Gb  main.o [1]
-g_testDoorState         0x2000'0013    0x1  Data  Gb  main.o [1]
-g_testLampState         0x2000'0011    0x1  Data  Gb  main.o [1]
-g_testPlugState         0x2000'0012    0x1  Data  Gb  main.o [1]
-g_testSecondsCount      0x2000'0004    0x4  Data  Gb  main.o [1]
-g_testUptimeMs          0x2000'0008    0x4  Data  Gb  main.o [1]
-main                          0x26d  0x102  Code  Gb  main.o [1]
-memset                        0x4f9   0x14  Code  Gb  memset.o [4]
-pui32Stack              0x2000'0014  0x800  Data  Lc  cstartup_M.o [1]
+_call_main                    0x619         Code  Gb  cmain.o [4]
+_exit                         0x635         Code  Gb  cexit.o [4]
+exit                          0x62f    0x4  Code  Gb  exit.o [2]
+g_doorChangedFlag       0x2000'0004    0x1  Data  Lc  gpio.o [1]
+g_msTicks               0x2000'0000    0x4  Data  Lc  systick.o [1]
+main                          0x26d   0xbc  Code  Gb  main.o [1]
+pui32Stack              0x2000'0008  0x800  Data  Lc  cstartup_M.o [1]
 
 
 [1] = D:\ASU\Senior ELCE electronics\Embedded Systems\project\Debug\Obj
@@ -238,9 +208,9 @@ pui32Stack              0x2000'0014  0x800  Data  Lc  cstartup_M.o [1]
 [4] = rt7M_tl.a
 [5] = shb_l.a
 
-  1'570 bytes of readonly  code memory
+    982 bytes of readonly  code memory
     638 bytes of readonly  data memory
-  2'068 bytes of readwrite data memory
+  2'053 bytes of readwrite data memory
 
 Errors: none
 Warnings: none
