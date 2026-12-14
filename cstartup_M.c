@@ -32,6 +32,8 @@ static void IntDefaultHandler(void);
 //*****************************************************************************
 extern void __iar_program_start(void);
 extern void GPIOA_Handler(void);
+extern void SysTick_Handler(void);   /* systick.c - 1 ms tick           */
+extern void UART1_Handler(void);     /* UART.c    - HC-05 RX/TX         */
 
 //*****************************************************************************
 //
@@ -75,14 +77,14 @@ __root const uVectorEntry __vector_table[] @ ".intvec" =
     IntDefaultHandler,                      // Debug monitor handler
     0,                                      // Reserved
     IntDefaultHandler,                      // The PendSV handler
-    IntDefaultHandler,                      // The SysTick handler
+    SysTick_Handler,                        // The SysTick handler (1 ms tick)
     GPIOA_Handler,                          // GPIO Port A (PA4 door switch)
     IntDefaultHandler,                      // GPIO Port B
     IntDefaultHandler,                      // GPIO Port C
     IntDefaultHandler,                      // GPIO Port D
     IntDefaultHandler,                      // GPIO Port E
     IntDefaultHandler,                      // UART0 Rx and Tx
-    IntDefaultHandler,                      // UART1 Rx and Tx
+    UART1_Handler,                          // UART1 Rx and Tx (HC-05)
     IntDefaultHandler,                      // SSI0 Rx and Tx
     IntDefaultHandler,                      // I2C0 Master and Slave
     IntDefaultHandler,                      // PWM Fault

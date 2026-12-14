@@ -1,102 +1,195 @@
 #include <stdint.h>
-#include <intrinsics.h>
-#include "tm4c123gh6pm.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <intrinsics.h>     /* IAR intrinsic for __enable_interrupt() */
+
 #include "gpio.h"
+#include "UART.h"
+#include "adc.h"
 #include "systick.h"
 
-/* --------------------------------------------------------------------------
- * LaunchPad Visual Indicators & Buttons (Port F)
- * -------------------------------------------------------------------------- */
-#define LED_GREEN_PIN       (1U << 3)   /* PF3: ON when Plug Relay is energized */
-#define SW1_PIN             (1U << 4)   /* PF4: Manual toggle / pause button    */
+#define TEMP_REPORT_PERIOD_MS   1000U
+#define DOOR_DEBOUNCE_MS        50U
+#define DEFAULT_TEMP_LIMIT_C    30
+#define TX_MSG_BUFFER_SIZE      96U
+#define RX_CMD_BUFFER_SIZE      64U
 
-#define PORTF_USED_PINS     (LED_GREEN_PIN | SW1_PIN)
-#define CYCLE_INTERVAL_MS   3000U       /* 3 seconds ON, 3 seconds OFF          */
-#define DEBOUNCE_MS         50U
+volatile int32_t     g_tempLimitC     = DEFAULT_TEMP_LIMIT_C;
+volatile uint8_t     g_alarmState     = 0U;
+volatile int32_t     g_lastTempTenths = 0;
+volatile DoorState_t g_doorState      = DOOR_CLOSED;
 
-/* --------------------------------------------------------------------------
- * Local Prototypes
- * -------------------------------------------------------------------------- */
-static void PortF_TestInit(void);
-static void SetPlugAndLed(uint8_t state);
+static void StripLineEndings(char *str);
+static void CheckTempAlarm(int32_t tempTenths);
+static void SendTemperature(int32_t tempTenths);
+static void SendDoorState(DoorState_t state);
+static void SendStatus(void);
+static void ProcessCommand(char *cmd);
 
-/* --------------------------------------------------------------------------
- * Main Entry Point
- * -------------------------------------------------------------------------- */
 int main(void)
 {
-    uint32_t lastCycleMs   = 0U;
-    uint32_t lastBtnMs     = 0U;
-    uint8_t  sw1Prev       = 0U;
-    uint8_t  autoCycle     = 1U;        /* 1 = Auto 3s switching, 0 = Manual    */
-    uint8_t  currentRelay  = 0U;
+    uint32_t lastTempMs        = 0U;
+    uint32_t doorDebounceStart = 0U;
+    uint8_t  doorDebounceBusy  = 0U;
 
-    /* 1. Initialize GPIO driver (PA3 configured as digital output) and SysTick */
+    /* 1. Initialize hardware drivers */
     GPIO_Init();
-    Timer_Init();
-    PortF_TestInit();
+    GPIO_DoorInterruptInit();   /* PA4 edge interrupt */
+    UART1_Init();               /* PB0/PB1 at 9600 baud, 8N1 */
+    ADC0_Init_PE3();            /* PE3 (AIN0) for LM35 sensor */
+    Timer_Init();               /* SysTick 1 ms periodic tick */
 
-    /* 2. Enable Cortex-M4 global interrupts for SysTick */
+    /* 2. Sample initial sensor states before entering event loop */
+    g_doorState      = GPIO_ReadDoor();
+    g_lastTempTenths = LM35_ReadTempTenthsC();
+
+    /* 3. Enable Cortex-M4 global interrupts */
     __enable_interrupt();
 
-    /* 3. Ensure relay starts safely in the de-energized (OFF) state */
-    SetPlugAndLed(0U);
-    lastCycleMs = Timer_GetMs();
+    lastTempMs = Timer_GetMs();
 
     while (1) {
         uint32_t now = Timer_GetMs();
 
-        /* --- Mode 1: Automated 3-Second Alternating Test --- */
-        if ((autoCycle != 0U) && ((now - lastCycleMs) >= CYCLE_INTERVAL_MS)) {
-            lastCycleMs += CYCLE_INTERVAL_MS;
-            currentRelay = (currentRelay == 0U) ? 1U : 0U;
-            SetPlugAndLed(currentRelay);
-        }
+        /* --- Task 1: Incoming Bluetooth Commands --- */
+        const char *rawCmd = UART1_PollLine();
+        if (rawCmd != NULL) {
+            char cmdBuf[RX_CMD_BUFFER_SIZE];
+            strncpy(cmdBuf, rawCmd, sizeof(cmdBuf) - 1U);
+            cmdBuf[sizeof(cmdBuf) - 1U] = '\0';
+            StripLineEndings(cmdBuf);
 
-        /* --- Mode 2: Manual SW1 Override (Switches mode and toggles state) --- */
-        uint8_t sw1Now = ((GPIO_PORTF_DATA_R & SW1_PIN) == 0U) ? 1U : 0U;
-        if ((sw1Now != sw1Prev) && ((now - lastBtnMs) >= DEBOUNCE_MS)) {
-            lastBtnMs = now;
-            if ((sw1Now == 1U) && (sw1Prev == 0U)) {
-                /* Pressing SW1 stops auto-cycle and toggles the relay */
-                autoCycle    = 0U;
-                currentRelay = (currentRelay == 0U) ? 1U : 0U;
-                SetPlugAndLed(currentRelay);
+            if (cmdBuf[0] != '\0') {
+                ProcessCommand(cmdBuf);
             }
-            sw1Prev = sw1Now;
+        }
+
+        /* --- Task 2: Door Switch Debouncing (interrupt + polling fallback) --- */
+        if ((GPIO_IsDoorChanged() != 0U) ||
+            ((doorDebounceBusy == 0U) && (GPIO_ReadDoor() != g_doorState))) {
+            GPIO_ClearDoorChangedFlag();
+            doorDebounceStart = now;
+            doorDebounceBusy  = 1U;
+        }
+
+        if ((doorDebounceBusy != 0U) && ((now - doorDebounceStart) >= DOOR_DEBOUNCE_MS)) {
+            DoorState_t settledState = GPIO_ReadDoor();
+            doorDebounceBusy = 0U;
+
+            if (settledState != g_doorState) {
+                g_doorState = settledState;
+                SendDoorState(g_doorState);
+            }
+        }
+
+        /* --- Task 3: 1-Second Periodic Temperature Sampling & Alarm --- */
+        if ((now - lastTempMs) >= TEMP_REPORT_PERIOD_MS) {
+            lastTempMs = now;
+
+            g_lastTempTenths = LM35_ReadTempTenthsC();
+            SendTemperature(g_lastTempTenths);
+            CheckTempAlarm(g_lastTempTenths);
         }
     }
 }
 
-/* --------------------------------------------------------------------------
- * Helper Functions
- * -------------------------------------------------------------------------- */
-static void PortF_TestInit(void)
+static void StripLineEndings(char *str)
 {
-    SYSCTL_RCGCGPIO_R |= 0x20U;             /* Enable clock to Port F */
-    while ((SYSCTL_PRGPIO_R & 0x20U) == 0U) {
-        /* Wait for clock ready */
+    size_t len = strlen(str);
+    while ((len > 0U) && ((str[len - 1U] == '\n') || (str[len - 1U] == '\r') || (str[len - 1U] == ' '))) {
+        str[len - 1U] = '\0';
+        len--;
     }
-
-    GPIO_PORTF_AMSEL_R &= ~PORTF_USED_PINS;
-    GPIO_PORTF_PCTL_R  &= ~0x000F0000U;
-    GPIO_PORTF_AFSEL_R &= ~PORTF_USED_PINS;
-
-    GPIO_PORTF_DIR_R   |= LED_GREEN_PIN;    /* PF3 is output */
-    GPIO_PORTF_DIR_R   &= ~SW1_PIN;         /* PF4 is input  */
-    GPIO_PORTF_PUR_R   |= SW1_PIN;          /* Weak pull-up  */
-    GPIO_PORTF_DEN_R   |= PORTF_USED_PINS;
-
-    GPIO_PORTF_DATA_R  &= ~LED_GREEN_PIN;
 }
 
-static void SetPlugAndLed(uint8_t state)
+static void CheckTempAlarm(int32_t tempTenths)
 {
-    GPIO_SetPlug(state);
+    int32_t limitTenths = g_tempLimitC * 10;
 
-    if (state != 0U) {
-        GPIO_PORTF_DATA_R |= LED_GREEN_PIN;   /* Green LED ON when relay ON   */
+    if ((tempTenths > limitTenths) && (g_alarmState == 0U)) {
+        g_alarmState = 1U;
+        UART1_OutString("ALARM:1\n");
+    } else if ((tempTenths <= limitTenths) && (g_alarmState != 0U)) {
+        g_alarmState = 0U;
+        UART1_OutString("ALARM:0\n");
+    }
+}
+
+static void SendTemperature(int32_t tempTenths)
+{
+    char txBuf[TX_MSG_BUFFER_SIZE];
+    int32_t absVal   = (tempTenths < 0) ? -tempTenths : tempTenths;
+    const char *sign = (tempTenths < 0) ? "-" : "";
+
+    snprintf(txBuf, sizeof(txBuf), "TEMP:%s%ld.%ld\n",
+             sign, (long)(absVal / 10), (long)(absVal % 10));
+    UART1_OutString(txBuf);
+}
+
+static void SendDoorState(DoorState_t state)
+{
+    if (state == DOOR_OPEN) {
+        UART1_OutString("DOOR:OPEN\n");
     } else {
-        GPIO_PORTF_DATA_R &= ~LED_GREEN_PIN;  /* Green LED OFF when relay OFF */
+        UART1_OutString("DOOR:CLOSED\n");
+    }
+}
+
+static void SendStatus(void)
+{
+    char txBuf[TX_MSG_BUFFER_SIZE];
+    int32_t absVal      = (g_lastTempTenths < 0) ? -g_lastTempTenths : g_lastTempTenths;
+    const char *sign    = (g_lastTempTenths < 0) ? "-" : "";
+    const char *doorStr = (g_doorState == DOOR_OPEN) ? "OPEN" : "CLOSED";
+
+    snprintf(txBuf, sizeof(txBuf),
+             "STATUS:LAMP=%u,PLUG=%u,DOOR=%s,TEMP=%s%ld.%ld,ALARM=%u\n",
+             (unsigned int)GPIO_GetLampState(),
+             (unsigned int)GPIO_GetPlugState(),
+             doorStr,
+             sign, (long)(absVal / 10), (long)(absVal % 10),
+             (unsigned int)g_alarmState);
+    UART1_OutString(txBuf);
+}
+
+static void ProcessCommand(char *cmd)
+{
+    char txBuf[TX_MSG_BUFFER_SIZE];
+
+    if (strcmp(cmd, "LAMP:1") == 0) {
+        GPIO_SetLamp(1U);
+        UART1_OutString("ACK:LAMP:1\n");
+    } else if (strcmp(cmd, "LAMP:0") == 0) {
+        GPIO_SetLamp(0U);
+        UART1_OutString("ACK:LAMP:0\n");
+    } else if (strcmp(cmd, "PLUG:1") == 0) {
+        GPIO_SetPlug(1U);
+        UART1_OutString("ACK:PLUG:1\n");
+    } else if (strcmp(cmd, "PLUG:0") == 0) {
+        GPIO_SetPlug(0U);
+        UART1_OutString("ACK:PLUG:0\n");
+    } else if (strcmp(cmd, "ALL:1") == 0) {
+        GPIO_SetLamp(1U);
+        GPIO_SetPlug(1U);
+        UART1_OutString("ACK:ALL:1\n");
+    } else if (strcmp(cmd, "ALL:0") == 0) {
+        GPIO_SetLamp(0U);
+        GPIO_SetPlug(0U);
+        UART1_OutString("ACK:ALL:0\n");
+    } else if (strcmp(cmd, "DOOR?") == 0) {
+        SendDoorState(g_doorState);
+    } else if (strncmp(cmd, "LIMIT:", 6U) == 0) {
+        char *endPtr = NULL;
+        long newLimit = strtol(&cmd[6], &endPtr, 10);
+
+        if ((endPtr != &cmd[6]) && (*endPtr == '\0')) {
+            g_tempLimitC = (int32_t)newLimit;
+            snprintf(txBuf, sizeof(txBuf), "ACK:LIMIT:%ld\n", newLimit);
+            UART1_OutString(txBuf);
+            CheckTempAlarm(g_lastTempTenths);
+        }
+    } else if (strcmp(cmd, "STATUS?") == 0) {
+        SendStatus();
     }
 }

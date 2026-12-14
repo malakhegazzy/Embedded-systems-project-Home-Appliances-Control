@@ -7,7 +7,7 @@
  */
 #include <stddef.h>
 #include "tm4c123gh6pm.h"
-#include "uart_hc05.h"
+#include "UART.h"
 
 /* ---- bit masks (named here so the code does not depend on header version) ---- */
 #define U1_FR_TXFF      0x20u       /* TX FIFO full                         */

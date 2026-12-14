@@ -6,11 +6,11 @@
 
 "-p" 
 
-"C:\Program Files\IAR Systems\Embedded Workbench 9.0\arm\CONFIG\debugger\TexasInstruments\TM4C1231H6PM.ddf" 
+"C:\Program Files\IAR Systems\Embedded Workbench 9.0\arm\CONFIG\debugger\TexasInstruments\TM4C123GH6PM.ddf" 
 
 "--semihosting" 
 
-"--device=TM4C1231H6PM" 
+"--device=TM4C123GH6PM" 
 
 "--drv_interface_speed=500" 
 

@@ -13,8 +13,8 @@
  *
  * Call the transmit functions from main() only (not from other ISRs).
  */
-#ifndef UART_HC05_H
-#define UART_HC05_H
+#ifndef UART_H
+#define UART_H
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -47,4 +47,4 @@ const char *UART1_PollLine(void);           /* see uart_hc05.c            */
 void        UART1_FlushRx(void);
 uint32_t    UART1_RxOverflows(void);        /* bytes dropped (buffer full) */
 
-#endif /* UART_HC05_H */
+#endif /* UART_H */

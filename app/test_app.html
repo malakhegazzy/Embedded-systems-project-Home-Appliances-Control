@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TM4C123 Smart Home — Hardware Test Console</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #131c31;
+    --panel2: #1c2842;
+    --border: #273654;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --ok: #22c55e;
+    --warn: #f59e0b;
+    --bad: #ef4444;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  body { padding: 18px; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; margin-bottom: 14px;
+  }
+  h1 { font-size: 1.35rem; margin: 0; display: flex; align-items: center; gap: 10px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px;
+    background: var(--panel); border: 1px solid var(--border);
+    font-size: 0.85rem; color: var(--muted);
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--bad); }
+  .badge.on { color: var(--text); border-color: #166534; }
+  .badge.on .dot { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+
+  .banner {
+    display: none; padding: 12px 16px; border-radius: var(--radius);
+    margin-bottom: 14px; font-weight: 600;
+  }
+  .banner.show { display: block; }
+  .banner.warn { background: #422006; border: 1px solid var(--warn); color: #fde68a; font-weight: 500; }
+  .banner.alarm {
+    background: var(--bad); color: #fff; text-align: center;
+    animation: pulse 0.9s infinite alternate;
+  }
+  @keyframes pulse { from { opacity: 1; } to { opacity: 0.65; } }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .span2 { grid-column: 1 / -1; }
+  @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    position: relative;
+  }
+  .card h2 {
+    margin: 0 0 12px;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--muted);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .row.stretch > button { flex: 1; }
+
+  button {
+    font: inherit; font-size: 0.9rem; font-weight: 600;
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 9px 14px; cursor: pointer;
+    background: var(--panel2); color: var(--text);
+    transition: transform 0.06s, filter 0.15s, opacity 0.15s;
+  }
+  button:hover:not(:disabled) { filter: brightness(1.12); }
+  button:active:not(:disabled) { transform: scale(0.97); }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-primary { background: var(--accent); color: #042235; border-color: transparent; }
+  .btn-ok { background: var(--ok); color: #052e16; border-color: transparent; }
+  .btn-bad { background: var(--bad); color: #fff; border-color: transparent; }
+  .btn-warn { background: var(--warn); color: #2b1502; border-color: transparent; }
+
+  input, select {
+    font: inherit; font-size: 0.9rem;
+    background: #0b1324; color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 10px;
+  }
+  input[type=number] { width: 96px; }
+  input[type=text] { flex: 1; min-width: 140px; font-family: ui-monospace, Consolas, monospace; }
+
+  .offline .needs-conn { opacity: 0.45; pointer-events: none; }
+
+  /* Temperature */
+  .temp-big { font-size: 3.1rem; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+  .temp-big small { font-size: 1.25rem; color: var(--muted); font-weight: 500; }
+  .temp-big.hot { color: var(--bad); }
+  .stats { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; font-size: 0.83rem; color: var(--muted); }
+  .stats b { color: var(--text); }
+  #chart { width: 100%; height: 110px; display: block; margin-top: 10px; background: #0a1020; border-radius: 10px; }
+
+  /* Door */
+  .door-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 1.55rem; font-weight: 700;
+  }
+  .door-pill.open { color: var(--warn); }
+  .door-pill.closed { color: var(--ok); }
+
+  /* Relay status */
+  .state-chip {
+    display: inline-block; padding: 3px 10px; border-radius: 999px;
+    font-size: 0.78rem; font-weight: 700; background: #1e293b; color: var(--muted);
+  }
+  .state-chip.on { background: #14532d; color: #86efac; }
+  .state-chip.off { background: #334155; color: #cbd5e1; }
+
+  /* Terminal */
+  .term-card { display: flex; flex-direction: column; height: 100%; }
+  #log {
+    font-family: ui-monospace, Consolas, "Courier New", monospace;
+    font-size: 0.82rem; line-height: 1.45;
+    background: #060a14; border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px; height: 390px; overflow-y: auto;
+    white-space: pre-wrap; word-break: break-word;
+    margin-bottom: 10px;
+  }
+  .l-rx { color: #7dd3fc; }
+  .l-tx { color: #bef264; }
+  .l-err { color: #fca5a5; }
+  .l-ok { color: #86efac; }
+  .l-info { color: var(--muted); }
+
+  /* Self-test table */
+  #testResults {
+    margin-top: 10px; font-size: 0.83rem;
+    font-family: ui-monospace, Consolas, monospace;
+    display: grid; gap: 4px;
+  }
+  .t-row {
+    display: flex; justify-content: space-between;
+    padding: 5px 8px; border-radius: 6px; background: #0b1324;
+  }
+  .t-pass { color: var(--ok); font-weight: 700; }
+  .t-fail { color: var(--bad); font-weight: 700; }
+  .t-run  { color: var(--warn); font-weight: 700; }
+
+  .hint { font-size: 0.82rem; color: var(--muted); margin: 8px 0 0; line-height: 1.45; }
+  code { background: #0b1324; padding: 1px 5px; border-radius: 5px; color: #cbd5e1; }
+</style>
+</head>
+<body>
+<div class="wrap offline" id="app">
+  <header>
+    <h1>🔧 TM4C123 Smart Home — Test Console</h1>
+    <span class="badge" id="connBadge"><span class="dot"></span><span id="connText">Disconnected</span></span>
+  </header>
+
+  <div class="banner warn" id="serialWarn"></div>
+  <div class="banner alarm" id="alarmBanner" role="alert">⚠️ TEMPERATURE ALARM ACTIVE — temperature exceeds limit!</div>
+
+  <!-- Connection bar -->
+  <section class="card" style="margin-bottom:14px">
+    <h2>Connection (HC-05 Bluetooth COM Port / USB-TTL Serial)</h2>
+    <div class="row">
+      <label for="baudSel" style="font-size:0.85rem;color:var(--muted)">Baud:</label>
+      <select id="baudSel">
+        <option value="9600" selected>9600 (HC-05 default)</option>
+        <option value="38400">38400</option>
+        <option value="115200">115200</option>
+      </select>
+      <button id="btnConnect" class="btn-primary">Connect COM Port</button>
+      <button id="btnDemo">Demo Simulator</button>
+      <button id="btnDisconnect" class="btn-bad" hidden>Disconnect</button>
+      <button id="btnRefresh" class="needs-conn" style="margin-left:auto">Sync (STATUS? + DOOR?)</button>
+    </div>
+    <p class="hint">
+      <b>How to connect to HC-05 on Windows:</b> Pair <code>HC-05</code> in Windows Bluetooth Settings (PIN <code>1234</code> or <code>0000</code>),
+      then click <b>Connect COM Port</b> in Chrome or Edge and choose the <i>Standard Serial over Bluetooth link</i> COM port.
+    </p>
+  </section>
+
+  <div class="layout">
+    <!-- Left column: Controls & Telemetry -->
+    <div class="cards">
+      <!-- Temperature -->
+      <section class="card span2 needs-conn">
+        <h2>
+          <span>Temperature (LM35 · PE3)</span>
+          <span id="tempUpdated" style="font-weight:400;text-transform:none">waiting…</span>
+        </h2>
+        <div class="temp-big" id="tempVal">--.-<small> °C</small></div>
+        <div class="stats">
+          <span>Limit: <b id="limitView">30</b> °C</span>
+          <span>Min: <b id="tempMin">--</b> °C</span>
+          <span>Max: <b id="tempMax">--</b> °C</span>
+          <span>Samples: <b id="tempCount">0</b></span>
+          <span>Alarm: <b id="alarmView">0</b></span>
+        </div>
+        <canvas id="chart"></canvas>
+      </section>
+
+      <!-- Door -->
+      <section class="card span2 needs-conn">
+        <h2>
+          <span>Door Switch (PA4)</span>
+          <span id="doorUpdated" style="font-weight:400;text-transform:none">—</span>
+        </h2>
+        <div class="row" style="justify-content:space-between">
+          <div class="door-pill" id="doorPill">
+            <span id="doorIcon">🚪</span>
+            <span id="doorText">UNKNOWN</span>
+          </div>
+          <div class="row">
+            <span style="font-size:0.82rem;color:var(--muted)">Events: <b id="doorEvents">0</b></span>
+            <button id="btnDoorQuery">Query DOOR?</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lamp -->
+      <section class="card needs-conn">
+        <h2><span>Lamp Relay (PA2)</span><span class="state-chip" id="lampChip">UNKNOWN</span></h2>
+        <div class="row stretch">
+          <button id="btnLampOn" class="btn-ok">LAMP:1 (ON)</button>
+          <button id="btnLampOff">LAMP:0 (OFF)</button>
+        </div>
+      </section>
+
+      <!-- Plug -->
+      <section class="card needs-conn">
+        <h2><span>Plug Relay (PA3)</span><span class="state-chip" id="plugChip">UNKNOWN</span></h2>
+        <div class="row stretch">
+          <button id="btnPlugOn" class="btn-ok">PLUG:1 (ON)</button>
+          <button id="btnPlugOff">PLUG:0 (OFF)</button>
+        </div>
+      </section>
+
+      <!-- Both Relays -->
+      <section class="card span2 needs-conn">
+        <h2><span>Both Relays Together</span><span style="font-weight:400;text-transform:none">ALL:1 / ALL:0</span></h2>
+        <div class="row stretch">
+          <button id="btnAllOn" class="btn-ok">ALL ON (Lamp + Plug)</button>
+          <button id="btnAllOff" class="btn-bad">ALL OFF (Lamp + Plug)</button>
+        </div>
+      </section>
+
+      <!-- Temperature Limit -->
+      <section class="card span2 needs-conn">
+        <h2>Temperature Alarm Limit</h2>
+        <div class="row">
+          <input type="number" id="limitInput" value="30" min="-40" max="150" step="1">
+          <span>°C</span>
+          <button id="btnSetLimit" class="btn-primary">Send LIMIT</button>
+          <button id="btnLimitLow" title="Set limit below room temp to test ALARM:1">Test Alarm (15 °C)</button>
+          <button id="btnLimitNormal" title="Restore default 30 °C limit">Reset (30 °C)</button>
+        </div>
+      </section>
+
+      <!-- Automated Protocol Self-Test -->
+      <section class="card span2 needs-conn">
+        <h2>Automated Firmware Protocol Test</h2>
+        <div class="row">
+          <button id="btnSelfTest" class="btn-warn">Run Full Self-Test</button>
+          <span class="hint" style="margin:0">Tests <code>STATUS?</code>, <code>DOOR?</code>, <code>LAMP</code>, <code>PLUG</code>, <code>ALL</code>, and <code>LIMIT</code> ACKs.</span>
+        </div>
+        <div id="testResults"></div>
+      </section>
+    </div>
+
+    <!-- Right column: Live Serial Monitor & Raw Command Sender -->
+    <section class="card term-card">
+      <h2>
+        <span>Serial Monitor (Live RX / TX)</span>
+        <span class="row" style="gap:6px">
+          <label style="font-size:0.75rem;text-transform:none;cursor:pointer">
+            <input type="checkbox" id="chkAutoScroll" checked style="vertical-align:middle"> Auto-scroll
+          </label>
+          <button id="btnClearLog" style="padding:4px 9px;font-size:0.76rem">Clear</button>
+          <button id="btnSaveLog" style="padding:4px 9px;font-size:0.76rem">Save .txt</button>
+        </span>
+      </h2>
+      <div id="log"></div>
+      <form id="rawForm" class="row needs-conn">
+        <input type="text" id="rawInput" placeholder="Raw command, e.g. STATUS? or LIMIT:28" autocomplete="off">
+        <select id="eolSel" title="Line ending">
+          <option value="\n" selected>\n (LF)</option>
+          <option value="\r\n">\r\n (CRLF)</option>
+        </select>
+        <button type="submit" class="btn-primary">Send</button>
+      </form>
+      <p class="hint">
+        Firmware expects <code>\n</code>-terminated ASCII commands at <b>9600 8N1</b>:
+        <code>LAMP:0|1</code>, <code>PLUG:0|1</code>, <code>ALL:0|1</code>, <code>LIMIT:n</code>, <code>DOOR?</code>, <code>STATUS?</code>.
+      </p>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const HISTORY_LEN = 60;
+  const $ = (s) => document.querySelector(s);
+
+  const state = {
+    connected: false,
+    mode: '',
+    lamp: null,
+    plug: null,
+    door: null,
+    doorUpdated: null,
+    doorEvents: 0,
+    temp: null,
+    tempMin: null,
+    tempMax: null,
+    tempCount: 0,
+    tempUpdated: null,
+    alarm: 0,
+    limit: 30,
+    history: []
+  };
+
+  let transport = null; // { name, write(str), disconnect() }
+  let rxBuffer = '';
+  let logLines = [];
+  let lineWaiters = []; // { regex, resolve, timer }
+
+  /* ---------------------------------------------------------------- Logging */
+  function ts() {
+    const d = new Date();
+    return d.toTimeString().slice(0, 8) + '.' + String(d.getMilliseconds()).padStart(3, '0');
+  }
+
+  function addLog(msg, cls) {
+    const entry = `[${ts()}] ${msg}`;
+    logLines.push(entry);
+    if (logLines.length > 2000) logLines.shift();
+
+    const box = $('#log');
+    const div = document.createElement('div');
+    div.className = cls || 'l-info';
+    div.textContent = entry;
+    box.appendChild(div);
+    while (box.childNodes.length > 400) box.removeChild(box.firstChild);
+    if ($('#chkAutoScroll').checked) box.scrollTop = box.scrollHeight;
+  }
+
+  /* -------------------------------------------------------------- Rendering */
+  function render() {
+    $('#app').classList.toggle('offline', !state.connected);
+    $('#connBadge').classList.toggle('on', state.connected);
+    $('#connText').textContent = state.connected ? `Connected (${state.mode})` : 'Disconnected';
+    $('#btnDisconnect').hidden = !state.connected;
+    $('#btnConnect').disabled = state.connected || !('serial' in navigator);
+    $('#btnDemo').disabled = state.connected;
+    $('#baudSel').disabled = state.connected;
+
+    // Alarm banner
+    $('#alarmBanner').classList.toggle('show', state.connected && state.alarm === 1);
+    $('#alarmView').textContent = String(state.alarm);
+
+    // Temperature
+    const tv = $('#tempVal');
+    tv.firstChild.nodeValue = state.temp === null ? '--.-' : state.temp.toFixed(1);
+    tv.classList.toggle('hot', state.temp !== null && state.temp > state.limit);
+    $('#limitView').textContent = String(state.limit);
+    $('#tempMin').textContent = state.tempMin === null ? '--' : state.tempMin.toFixed(1);
+    $('#tempMax').textContent = state.tempMax === null ? '--' : state.tempMax.toFixed(1);
+    $('#tempCount').textContent = String(state.tempCount);
+    $('#tempUpdated').textContent = state.tempUpdated ? 'last RX ' + state.tempUpdated : 'waiting…';
+
+    // Door
+    const dp = $('#doorPill');
+    dp.classList.toggle('open', state.door === 'OPEN');
+    dp.classList.toggle('closed', state.door === 'CLOSED');
+    $('#doorText').textContent = state.door || 'UNKNOWN';
+    $('#doorIcon').textContent = state.door === 'OPEN' ? '🔓' : (state.door === 'CLOSED' ? '🔒' : '🚪');
+    $('#doorUpdated').textContent = state.doorUpdated ? 'updated ' + state.doorUpdated : '—';
+    $('#doorEvents').textContent = String(state.doorEvents);
+
+    // Relays
+    setChip('#lampChip', state.lamp);
+    setChip('#plugChip', state.plug);
+
+    drawChart();
+  }
+
+  function setChip(sel, val) {
+    const el = $(sel);
+    el.classList.remove('on', 'off');
+    if (val === 1) { el.textContent = 'ON'; el.classList.add('on'); }
+    else if (val === 0) { el.textContent = 'OFF'; el.classList.add('off'); }
+    else { el.textContent = 'UNKNOWN'; }
+  }
+
+  function drawChart() {
+    const c = $('#chart');
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth, h = c.clientHeight;
+    if (!w || !h) return;
+    if (c.width !== w * dpr || c.height !== h * dpr) { c.width = w * dpr; c.height = h * dpr; }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    const data = state.history;
+    if (data.length < 2) {
+      ctx.fillStyle = '#64748b';
+      ctx.font = '12px sans-serif';
+      ctx.fillText('Waiting for TEMP:xx.x readings (1/sec)…', 10, h / 2 + 4);
+      return;
+    }
+
+    let min = Math.min(...data, state.limit);
+    let max = Math.max(...data, state.limit);
+    if (max - min < 2) { min -= 1; max += 1; }
+    const pad = 10;
+    const x = (i) => pad + (i / (HISTORY_LEN - 1)) * (w - 2 * pad);
+    const y = (v) => h - pad - ((v - min) / (max - min)) * (h - 2 * pad);
+    const offset = HISTORY_LEN - data.length;
+
+    // Limit line
+    const ly = y(state.limit);
+    ctx.strokeStyle = '#ef4444';
+    ctx.setLineDash([5, 4]);
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(pad, ly); ctx.lineTo(w - pad, ly); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#fca5a5';
+    ctx.font = '11px monospace';
+    ctx.fillText(`LIMIT ${state.limit}°C`, pad + 4, Math.max(12, ly - 4));
+
+    // Temp curve
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    data.forEach((v, i) => {
+      const px = x(i + offset), py = y(v);
+      i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+  }
+
+  /* --------------------------------------------------------------- Protocol */
+  function recordTemp(val) {
+    state.temp = val;
+    state.tempCount++;
+    state.tempUpdated = ts();
+    if (state.tempMin === null || val < state.tempMin) state.tempMin = val;
+    if (state.tempMax === null || val > state.tempMax) state.tempMax = val;
+    state.history.push(val);
+    if (state.history.length > HISTORY_LEN) state.history.shift();
+  }
+
+  function onData(chunk) {
+    rxBuffer += chunk;
+    let idx;
+    while ((idx = rxBuffer.indexOf('\n')) >= 0) {
+      const line = rxBuffer.slice(0, idx).replace(/\r/g, '').trim();
+      rxBuffer = rxBuffer.slice(idx + 1);
+      if (line) handleLine(line);
+    }
+    if (rxBuffer.length > 512) rxBuffer = '';
+  }
+
+  function handleLine(line) {
+    addLog('◀ RX  ' + line, 'l-rx');
+
+    // Notify any pending self-test waiter
+    for (let i = lineWaiters.length - 1; i >= 0; i--) {
+      if (lineWaiters[i].regex.test(line)) {
+        const w = lineWaiters.splice(i, 1)[0];
+        clearTimeout(w.timer);
+        w.resolve(line);
+      }
+    }
+
+    let m;
+    if ((m = line.match(/^TEMP:(-?\d+(?:\.\d+)?)$/))) {
+      recordTemp(parseFloat(m[1]));
+    } else if ((m = line.match(/^DOOR:(OPEN|CLOSED)$/))) {
+      if (state.door !== null && state.door !== m[1]) state.doorEvents++;
+      state.door = m[1];
+      state.doorUpdated = ts();
+    } else if ((m = line.match(/^ALARM:([01])$/))) {
+      state.alarm = Number(m[1]);
+    } else if ((m = line.match(/^ACK:(LAMP|PLUG|ALL):([01])$/))) {
+      const v = Number(m[2]);
+      if (m[1] !== 'PLUG') state.lamp = v;
+      if (m[1] !== 'LAMP') state.plug = v;
+    } else if ((m = line.match(/^ACK:LIMIT:(-?\d+)$/))) {
+      state.limit = Number(m[1]);
+      $('#limitInput').value = String(state.limit);
+    } else if (line.startsWith('STATUS:')) {
+      const kv = {};
+      line.slice(7).split(',').forEach((part) => {
+        const eq = part.indexOf('=');
+        if (eq > 0) kv[part.slice(0, eq).trim()] = part.slice(eq + 1).trim();
+      });
+      if (kv.LAMP !== undefined) state.lamp = Number(kv.LAMP);
+      if (kv.PLUG !== undefined) state.plug = Number(kv.PLUG);
+      if (kv.DOOR === 'OPEN' || kv.DOOR === 'CLOSED') {
+        state.door = kv.DOOR;
+        state.doorUpdated = ts();
+      }
+      if (kv.TEMP !== undefined && !isNaN(parseFloat(kv.TEMP))) recordTemp(parseFloat(kv.TEMP));
+      if (kv.ALARM !== undefined) state.alarm = Number(kv.ALARM);
+    }
+    render();
+  }
+
+  async function sendCmd(cmd, eol) {
+    if (!transport) { addLog('Not connected.', 'l-err'); return false; }
+    const ending = eol !== undefined ? eol : '\n';
+    addLog('▶ TX  ' + cmd, 'l-tx');
+    try {
+      await transport.write(cmd + ending);
+      return true;
+    } catch (e) {
+      addLog('TX error: ' + (e.message || e), 'l-err');
+      return false;
+    }
+  }
+
+  function waitForLine(regex, timeoutMs) {
+    return new Promise((resolve, reject) => {
+      const entry = { regex, resolve, timer: null };
+      entry.timer = setTimeout(() => {
+        const i = lineWaiters.indexOf(entry);
+        if (i >= 0) lineWaiters.splice(i, 1);
+        reject(new Error('Timeout'));
+      }, timeoutMs);
+      lineWaiters.push(entry);
+    });
+  }
+
+  /* ------------------------------------------------------------- Transports */
+  async function connectSerial() {
+    const baudRate = Number($('#baudSel').value);
+    const port = await navigator.serial.requestPort();
+    await port.open({ baudRate, dataBits: 8, stopBits: 1, parity: 'none' });
+
+    const decoder = new TextDecoder();
+    const encoder = new TextEncoder();
+    const reader = port.readable.getReader();
+    let closing = false;
+
+    const readLoop = (async () => {
+      try {
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          if (value) onData(decoder.decode(value, { stream: true }));
+        }
+      } catch (e) {
+        if (!closing) addLog('Serial read error: ' + e.message, 'l-err');
+      } finally {
+        reader.releaseLock();
+      }
+      if (!closing) onDisconnected('Serial port closed unexpectedly');
+    })();
+
+    return {
+      name: `Web Serial @ ${baudRate}`,
+      write: async (str) => {
+        const writer = port.writable.getWriter();
+        try { await writer.write(encoder.encode(str)); }
+        finally { writer.releaseLock(); }
+      },
+      disconnect: async () => {
+        closing = true;
+        try { await reader.cancel(); } catch (_) {}
+        await readLoop;
+        try { await port.close(); } catch (_) {}
+      }
+    };
+  }
+
+  function connectDemo() {
+    const sim = { lamp: 0, plug: 0, door: 'CLOSED', temp: 25.4, limit: 30, alarm: 0 };
+    const emit = (s) => setTimeout(() => onData(s + '\n'), 60);
+    const checkAlarm = () => {
+      const a = sim.temp > sim.limit ? 1 : 0;
+      if (a !== sim.alarm) { sim.alarm = a; emit('ALARM:' + a); }
+    };
+    const timer = setInterval(() => {
+      sim.temp = Math.max(15, Math.min(45, sim.temp + (Math.random() - 0.48) * 0.7));
+      emit('TEMP:' + sim.temp.toFixed(1));
+      checkAlarm();
+    }, 1000);
+
+    return Promise.resolve({
+      name: 'Demo Simulator',
+      write: async (raw) => {
+        raw.split('\n').map((x) => x.trim()).filter(Boolean).forEach((cmd) => {
+          let m;
+          if ((m = cmd.match(/^(LAMP|PLUG|ALL):([01])$/))) {
+            const v = Number(m[2]);
+            if (m[1] !== 'PLUG') sim.lamp = v;
+            if (m[1] !== 'LAMP') sim.plug = v;
+            emit(`ACK:${m[1]}:${v}`);
+          } else if ((m = cmd.match(/^LIMIT:(-?\d+)$/))) {
+            sim.limit = Number(m[1]);
+            emit(`ACK:LIMIT:${sim.limit}`);
+            checkAlarm();
+          } else if (cmd === 'DOOR?') {
+            emit('DOOR:' + sim.door);
+          } else if (cmd === 'STATUS?') {
+            emit(`STATUS:LAMP=${sim.lamp},PLUG=${sim.plug},DOOR=${sim.door},TEMP=${sim.temp.toFixed(1)},ALARM=${sim.alarm}`);
+          }
+        });
+      },
+      disconnect: async () => clearInterval(timer)
+    });
+  }
+
+  async function openConnection(fn) {
+    try {
+      const t = await fn();
+      transport = t;
+      rxBuffer = '';
+      state.connected = true;
+      state.mode = t.name;
+      state.history = [];
+      state.tempMin = state.tempMax = state.temp = null;
+      state.tempCount = 0;
+      state.doorEvents = 0;
+      addLog('Connected: ' + t.name, 'l-ok');
+      render();
+      await sendCmd('STATUS?');
+      await sendCmd('DOOR?');
+    } catch (e) {
+      if (e && e.name === 'NotFoundError') return; // user cancelled port picker
+      addLog('Connection failed: ' + (e.message || e), 'l-err');
+    }
+  }
+
+  function onDisconnected(reason) {
+    if (!state.connected) return;
+    transport = null;
+    state.connected = false;
+    state.mode = '';
+    state.lamp = state.plug = state.door = null;
+    state.alarm = 0;
+    addLog(reason, 'l-err');
+    render();
+  }
+
+  async function disconnect() {
+    const t = transport;
+    if (!t) return;
+    onDisconnected('Disconnected by user');
+    try { await t.disconnect(); } catch (_) {}
+  }
+
+  /* ------------------------------------------------------------- Self-test */
+  async function runSelfTest() {
+    const box = $('#testResults');
+    box.innerHTML = '';
+    const savedLimit = state.limit;
+    const steps = [
+      { cmd: 'STATUS?',   expect: /^STATUS:LAMP=[01],PLUG=[01],DOOR=(OPEN|CLOSED),TEMP=-?\d+\.\d+,ALARM=[01]$/ },
+      { cmd: 'DOOR?',     expect: /^DOOR:(OPEN|CLOSED)$/ },
+      { cmd: 'LAMP:1',    expect: /^ACK:LAMP:1$/ },
+      { cmd: 'LAMP:0',    expect: /^ACK:LAMP:0$/ },
+      { cmd: 'PLUG:1',    expect: /^ACK:PLUG:1$/ },
+      { cmd: 'PLUG:0',    expect: /^ACK:PLUG:0$/ },
+      { cmd: 'ALL:1',     expect: /^ACK:ALL:1$/ },
+      { cmd: 'ALL:0',     expect: /^ACK:ALL:0$/ },
+      { cmd: `LIMIT:${savedLimit}`, expect: new RegExp(`^ACK:LIMIT:${savedLimit}$`) }
+    ];
+
+    $('#btnSelfTest').disabled = true;
+    addLog('--- Starting automated protocol self-test ---', 'l-info');
+    let passed = 0;
+
+    for (const step of steps) {
+      const row = document.createElement('div');
+      row.className = 't-row';
+      row.innerHTML = `<span>${step.cmd}</span><span class="t-run">RUNNING…</span>`;
+      box.appendChild(row);
+      const badge = row.lastChild;
+
+      try {
+        const p = waitForLine(step.expect, 2000);
+        await sendCmd(step.cmd);
+        const reply = await p;
+        badge.className = 't-pass';
+        badge.textContent = 'PASS (' + reply + ')';
+        passed++;
+      } catch (_) {
+        badge.className = 't-fail';
+        badge.textContent = 'FAIL (no matching reply)';
+      }
+      await new Promise((r) => setTimeout(r, 150));
+    }
+
+    addLog(`--- Self-test finished: ${passed}/${steps.length} passed ---`, passed === steps.length ? 'l-ok' : 'l-err');
+    $('#btnSelfTest').disabled = false;
+  }
+
+  /* ---------------------------------------------------------------- Wiring */
+  if (!('serial' in navigator)) {
+    const w = $('#serialWarn');
+    w.classList.add('show');
+    if (location.protocol === 'file:') {
+      w.innerHTML = '⚠️ <b>Web Serial is blocked on <code>file://</code> URLs.</b> Double-click <code>start_test_app.bat</code> to open this page on <code>http://localhost:8080</code> in Chrome or Edge (Demo Simulator still works right now).';
+    } else {
+      w.innerHTML = '⚠️ <b>Web Serial API is not supported in this browser.</b> Open this page in desktop <b>Google Chrome</b> or <b>Microsoft Edge</b> to connect to your HC-05 COM port (Demo Simulator still works).';
+    }
+  }
+
+  $('#btnConnect').addEventListener('click', () => openConnection(connectSerial));
+  $('#btnDemo').addEventListener('click', () => openConnection(connectDemo));
+  $('#btnDisconnect').addEventListener('click', disconnect);
+  $('#btnRefresh').addEventListener('click', async () => { await sendCmd('STATUS?'); await sendCmd('DOOR?'); });
+
+  $('#btnDoorQuery').addEventListener('click', () => sendCmd('DOOR?'));
+  $('#btnLampOn').addEventListener('click', () => sendCmd('LAMP:1'));
+  $('#btnLampOff').addEventListener('click', () => sendCmd('LAMP:0'));
+  $('#btnPlugOn').addEventListener('click', () => sendCmd('PLUG:1'));
+  $('#btnPlugOff').addEventListener('click', () => sendCmd('PLUG:0'));
+  $('#btnAllOn').addEventListener('click', () => sendCmd('ALL:1'));
+  $('#btnAllOff').addEventListener('click', () => sendCmd('ALL:0'));
+
+  $('#btnSetLimit').addEventListener('click', () => {
+    const n = parseInt($('#limitInput').value, 10);
+    if (isNaN(n) || n < -40 || n > 150) { addLog('Enter limit between -40 and 150 °C', 'l-err'); return; }
+    sendCmd('LIMIT:' + n);
+  });
+  $('#btnLimitLow').addEventListener('click', () => { $('#limitInput').value = '15'; sendCmd('LIMIT:15'); });
+  $('#btnLimitNormal').addEventListener('click', () => { $('#limitInput').value = '30'; sendCmd('LIMIT:30'); });
+
+  $('#btnSelfTest').addEventListener('click', runSelfTest);
+
+  $('#rawForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const cmd = $('#rawInput').value.trim();
+    if (!cmd) return;
+    const eol = $('#eolSel').value === '\\r\\n' ? '\r\n' : '\n';
+    sendCmd(cmd, eol);
+    $('#rawInput').value = '';
+  });
+
+  $('#btnClearLog').addEventListener('click', () => { $('#log').innerHTML = ''; logLines = []; });
+  $('#btnSaveLog').addEventListener('click', () => {
+    const blob = new Blob([logLines.join('\n') + '\n'], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'tm4c_test_log.txt';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  window.addEventListener('resize', drawChart);
+  render();
+  addLog('Test console ready. Click "Connect COM Port" or "Demo Simulator".', 'l-info');
+})();
+</script>
+</body>
+</html>
