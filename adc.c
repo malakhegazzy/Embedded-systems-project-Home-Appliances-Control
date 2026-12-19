@@ -43,8 +43,3 @@ int32_t LM35_ReadTempTenthsC(void)
     uint32_t avgAdc = sum / 4U;
     return (int32_t)((avgAdc * 3300UL + 2047UL) / 4095UL);
 }
-
-float LM35_ReadTempC(void)
-{
-    return ((float)LM35_ReadTempTenthsC() / 100.0f);
-}
